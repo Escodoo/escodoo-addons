@@ -1,0 +1,1755 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* escodoo_hr_behavioral_assessment
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: Portuguese (Brazil)\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: escodoo_hr_behavioral_assessment
+#. odoo-python
+#: code:addons/escodoo_hr_behavioral_assessment/models/cycle.py:0
+msgid "%(created)s assessment(s) created, %(skipped)s skipped."
+msgstr "%(created)s avaliação(ões) criada(s), %(skipped)s ignorada(s)."
+
+#. module: escodoo_hr_behavioral_assessment
+#. odoo-python
+#: code:addons/escodoo_hr_behavioral_assessment/models/assessment.py:0
+msgid "%(name)s cannot answer this questionary: their job is not one of the respondent jobs of the questionary."
+msgstr "%(name)s não pode responder este questionário: o cargo da pessoa não está entre os cargos respondentes do questionário."
+
+#. module: escodoo_hr_behavioral_assessment
+#. odoo-python
+#: code:addons/escodoo_hr_behavioral_assessment/models/cycle.py:0
+msgid "%(sent)s assessment(s) sent, %(missing)s without e-mail."
+msgstr "%(sent)s avaliação(ões) enviada(s), %(missing)s sem e-mail."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,help:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__adherence
+msgid "100 when concluded, 0 when only sent. Drafts and cancelled assessments are left out. The average in a pivot is the adherence rate."
+msgstr "100 quando concluída, 0 quando apenas enviada. Rascunhos e canceladas ficam de fora. A média na tabela dinâmica é a taxa de adesão."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:mail.template,body_html:escodoo_hr_behavioral_assessment.mail_template_assessment_self
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"                <p>Hello <t t-out=\"object.respondent_id.name\"/>,</p>\n"
+"                <p>\n"
+"                    It is time for your self-assessment of\n"
+"                    <strong>\n"
+"                    <t t-out=\"object.questionary_id.name\"/>\n"
+"                </strong>.\n"
+"                </p>\n"
+"                <t t-if=\"object.deadline\">\n"
+"                    <p>Please complete it by <t t-out=\"object.deadline\"/>.</p>\n"
+"                </t>\n"
+"                <p>\n"
+"                    <a t-att-href=\"object.portal_url\" style=\"background-color: #875A7B; color: #ffffff; padding: 8px 16px; text-decoration: none; border-radius: 4px;\">Start my self-assessment</a>\n"
+"                </p>\n"
+"                <p>You need to be logged in to the portal to open the link.</p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"                <p>Olá <t t-out=\"object.respondent_id.name\"/>,</p>\n"
+"                <p>\n"
+"                    Chegou a hora da sua autoavaliação de\n"
+"                    <strong><t t-out=\"object.questionary_id.name\"/></strong>.\n"
+"                </p>\n"
+"                <t t-if=\"object.deadline\">\n"
+"                    <p>Por favor, conclua até <t t-out=\"object.deadline\"/>.</p>\n"
+"                </t>\n"
+"                <p>\n"
+"                    <a t-att-href=\"object.portal_url\" style=\"background-color: #875A7B; color: #ffffff; padding: 8px 16px; text-decoration: none; border-radius: 4px;\">Fazer minha autoavaliação</a>\n"
+"                </p>\n"
+"                <p>Você precisa estar logado no portal para abrir o link.</p>\n"
+"            </div>"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:mail.template,body_html:escodoo_hr_behavioral_assessment.mail_template_assessment_invitation
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"                <p>Hello <t t-out=\"object.respondent_id.name\"/>,</p>\n"
+"                <p>\n"
+"                    You have been invited to answer the behavioral assessment\n"
+"                    <strong>\n"
+"                    <t t-out=\"object.questionary_id.name\"/>\n"
+"                </strong>\n"
+"                    about <strong>\n"
+"                    <t t-out=\"object.employee_id.name\"/>\n"
+"                </strong>.\n"
+"                </p>\n"
+"                <t t-if=\"object.deadline\">\n"
+"                    <p>Please answer until <t t-out=\"object.deadline\"/>.</p>\n"
+"                </t>\n"
+"                <p>\n"
+"                    <a t-att-href=\"object.portal_url\" style=\"background-color: #875A7B; color: #ffffff; padding: 8px 16px; text-decoration: none; border-radius: 4px;\">Answer the assessment</a>\n"
+"                </p>\n"
+"                <p>You need to be logged in to the portal to open the link.</p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"                <p>Olá <t t-out=\"object.respondent_id.name\"/>,</p>\n"
+"                <p>\n"
+"                    Você foi convidado a responder a avaliação comportamental\n"
+"                    <strong><t t-out=\"object.questionary_id.name\"/></strong>\n"
+"                    sobre <strong><t t-out=\"object.employee_id.name\"/></strong>.\n"
+"                </p>\n"
+"                <t t-if=\"object.deadline\">\n"
+"                    <p>Por favor, responda até <t t-out=\"object.deadline\"/>.</p>\n"
+"                </t>\n"
+"                <p>\n"
+"                    <a t-att-href=\"object.portal_url\" style=\"background-color: #875A7B; color: #ffffff; padding: 8px 16px; text-decoration: none; border-radius: 4px;\">Responder a avaliação</a>\n"
+"                </p>\n"
+"                <p>Você precisa estar logado no portal para abrir o link.</p>\n"
+"            </div>"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_assessment_form
+msgid "<option value=\"\">—</option>"
+msgstr "<option value=\"\">—</option>"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_assessment_form
+msgid "<span class=\"text-danger\">*</span>"
+msgstr "<span class=\"text-danger\">*</span>"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_assessment_form
+msgid ""
+"<strong>Consent not given.</strong>\n"
+"                                Without your consent the answers cannot be sent."
+msgstr ""
+"<strong>Consentimento não dado.</strong>\n"
+"                                Sem o seu consentimento, as respostas não podem ser enviadas."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_assessment_form
+msgid ""
+"<strong>Consent required.</strong>\n"
+"                                Read the term and accept it to answer this assessment."
+msgstr ""
+"<strong>Consentimento necessário.</strong>\n"
+"                                Leia o termo e aceite para responder esta avaliação."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_assessment_form
+msgid ""
+"<strong>My average so far</strong>\n"
+"                            <small class=\"text-muted\">\n"
+"                                Updates as you answer. Saved only when you submit.\n"
+"                            </small>"
+msgstr ""
+"<strong>Minha média até agora</strong>\n"
+"                            <small class=\"text-muted\">\n"
+"                                Atualiza conforme você responde. Salva somente ao enviar.\n"
+"                            </small>"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_assessment_form
+msgid ""
+"<strong>Overall:</strong>\n"
+"                                <span id=\"liveScoreOverall\">—</span>"
+msgstr ""
+"<strong>Nota geral:</strong>\n"
+"                                <span id=\"liveScoreOverall\">—</span>"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.res_config_settings_view_form
+msgid "AI Prompt"
+msgstr "Prompt de IA"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.res_config_settings_view_form
+msgid "AI prompt template (placeholders: {topic_name}, {score}, {band})."
+msgstr "Template do prompt de IA (placeholders: {topic_name}, {score}, {band})."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__consent_term_snapshot
+msgid "Accepted Consent Term"
+msgstr "Termo de consentimento aceito"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model,name:escodoo_hr_behavioral_assessment.model_res_groups
+msgid "Access Groups"
+msgstr "Grupos de acesso"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_consent__active
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__active
+msgid "Active"
+msgstr "Ativo"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.actions.act_window,name:escodoo_hr_behavioral_assessment.adherence_action
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_cycle__adherence_html
+#: model:ir.ui.menu,name:escodoo_hr_behavioral_assessment.menu_hr_behavioral_assessment_adherence
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.cycle_view_form
+msgid "Adherence"
+msgstr "Adesão"
+
+#. module: escodoo_hr_behavioral_assessment
+#. odoo-python
+#: code:addons/escodoo_hr_behavioral_assessment/models/cycle.py:0
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__adherence
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_cycle__adherence_rate
+msgid "Adherence (%)"
+msgstr "Adesão (%)"
+
+#. module: escodoo_hr_behavioral_assessment
+#. odoo-python
+#: code:addons/escodoo_hr_behavioral_assessment/models/cycle.py:0
+msgid "Adherence: %s"
+msgstr "Adesão: %s"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields.selection,name:escodoo_hr_behavioral_assessment.selection__res_company__retention_action__anonymize
+msgid "Anonymize"
+msgstr "Anonimizar"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.res_config_settings_view_form
+msgid "Anonymize or delete expired data."
+msgstr "Anonimizar ou excluir dados vencidos."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model,name:escodoo_hr_behavioral_assessment.model_hr_behavioral_assessment_scale
+msgid "Answer Scale"
+msgstr "Régua de Resposta"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.actions.act_window,name:escodoo_hr_behavioral_assessment.scale_action
+#: model:ir.ui.menu,name:escodoo_hr_behavioral_assessment.menu_hr_behavioral_assessment_scale
+msgid "Answer Scales"
+msgstr "Réguas de Resposta"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields.selection,name:escodoo_hr_behavioral_assessment.selection__hr_behavioral_assessment_assessment__state__answered
+msgid "Answered"
+msgstr "Respondida"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__answer_ids
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.assessment_view_form
+msgid "Answers"
+msgstr "Respostas"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields.selection,name:escodoo_hr_behavioral_assessment.selection__res_company__retention_scope__answers_only
+msgid "Answers Only"
+msgstr "Somente Respostas"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields.selection,name:escodoo_hr_behavioral_assessment.selection__res_company__retention_scope__answers_profile
+msgid "Answers and Profile"
+msgstr "Respostas e Perfil"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_answer__assessment_id
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_profile__assessment_id
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_profile_topic__assessment_id
+msgid "Assessment"
+msgstr "Avaliação"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model,name:escodoo_hr_behavioral_assessment.model_hr_behavioral_assessment_answer
+msgid "Assessment Answer"
+msgstr "Resposta da Avaliação"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_cycle__assessment_count
+msgid "Assessment Count"
+msgstr "Quantidade de avaliações"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model,name:escodoo_hr_behavioral_assessment.model_hr_behavioral_assessment_profile
+msgid "Assessment Profile"
+msgstr "Perfil da Avaliação"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model,name:escodoo_hr_behavioral_assessment.model_hr_behavioral_assessment_question
+msgid "Assessment Question"
+msgstr "Pergunta da Avaliação"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model,name:escodoo_hr_behavioral_assessment.model_hr_behavioral_assessment_topic
+msgid "Assessment Topic"
+msgstr "Tópico da Avaliação"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.actions.act_window,name:escodoo_hr_behavioral_assessment.assessment_action
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_cycle__assessment_ids
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_employee__behavioral_score_count
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_job__behavioral_count
+#: model:ir.ui.menu,name:escodoo_hr_behavioral_assessment.menu_hr_behavioral_assessment_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.hr_employee_view_list_behavioral_score
+msgid "Assessments"
+msgstr "Avaliações"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,help:escodoo_hr_behavioral_assessment.field_hr_employee__behavioral_assessment_ids
+msgid "Assessments made about this employee."
+msgstr "Avaliações feitas sobre este funcionário."
+
+#. module: escodoo_hr_behavioral_assessment
+#. odoo-python
+#: code:addons/escodoo_hr_behavioral_assessment/models/hr_employee.py:0
+msgid "Assessments of %(name)s"
+msgstr "Avaliações de %(name)s"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,help:escodoo_hr_behavioral_assessment.field_hr_employee__behavioral_direct_assessment_ids
+msgid "Assessments whose respondent is shown by name: self-assessment and the manager's evaluation."
+msgstr "Avaliações cujo respondente aparece pelo nome: autoavaliação e avaliação do gestor."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.res_config_settings_view_form
+msgid "Automatically process expired data."
+msgstr "Processar automaticamente dados vencidos."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_job__behavioral_average
+msgid "Average Score"
+msgstr "Nota média"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.actions.act_window,name:escodoo_hr_behavioral_assessment.job_average_action
+#: model:ir.ui.menu,name:escodoo_hr_behavioral_assessment.menu_hr_behavioral_assessment_job_average
+msgid "Average by Job"
+msgstr "Média por cargo"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,help:escodoo_hr_behavioral_assessment.field_hr_employee__behavioral_manager_score
+msgid "Average of the concluded evaluations made by the manager."
+msgstr "Média das avaliações concluídas feitas pelo gestor."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,help:escodoo_hr_behavioral_assessment.field_hr_employee__behavioral_self_score
+msgid "Average of the concluded self-assessments of this employee."
+msgstr "Média das autoavaliações concluídas deste funcionário."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,help:escodoo_hr_behavioral_assessment.field_hr_employee__behavioral_score
+msgid "Average overall score of the concluded assessments about this employee."
+msgstr "Nota geral média das avaliações concluídas sobre este funcionário."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,help:escodoo_hr_behavioral_assessment.field_hr_job__behavioral_average
+msgid "Average overall score of the concluded assessments of this job. Hidden below the minimum number of assessments."
+msgstr "Nota geral média das avaliações concluídas deste cargo. Oculta abaixo do número mínimo de avaliações."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,help:escodoo_hr_behavioral_assessment.field_hr_employee__behavioral_team_score
+msgid "Average score of the scored direct reports. Hidden below the minimum number of scored members."
+msgstr "Nota média dos subordinados diretos avaliados. Oculta abaixo do número mínimo de avaliados."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,help:escodoo_hr_behavioral_assessment.field_hr_employee__behavioral_result_ids
+msgid "Averages by questionary and released cycle."
+msgstr "Médias por questionário e ciclo liberado."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_my_results
+msgid "Averages only. Shown with at least"
+msgstr "Somente médias. Exibidas com pelo menos"
+
+#. module: escodoo_hr_behavioral_assessment
+#. odoo-python
+#: code:addons/escodoo_hr_behavioral_assessment/models/cycle.py:0
+#: model:ir.model,name:escodoo_hr_behavioral_assessment.model_hr_behavioral_assessment_assessment
+#: model:ir.ui.menu,name:escodoo_hr_behavioral_assessment.menu_hr_behavioral_assessment_root
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.hr_employee_view_form_behavioral
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_layout_menu
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_my_assessments
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_my_home_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_my_results
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.res_config_settings_view_form
+msgid "Behavioral Assessment"
+msgstr "Avaliação Comportamental"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model,name:escodoo_hr_behavioral_assessment.model_hr_behavioral_assessment_cycle
+msgid "Behavioral Assessment Cycle"
+msgstr "Ciclo de avaliação comportamental"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model,name:escodoo_hr_behavioral_assessment.model_hr_behavioral_assessment_questionary
+msgid "Behavioral Assessment Questionary"
+msgstr "Questionário de avaliação comportamental"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model,name:escodoo_hr_behavioral_assessment.model_hr_behavioral_assessment_result
+msgid "Behavioral Assessment Result"
+msgstr "Resultado de avaliação comportamental"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:res.groups,name:escodoo_hr_behavioral_assessment.group_hr_behavioral_assessment_user
+msgid "Behavioral Assessment: Evaluator"
+msgstr "Avaliação Comportamental: Avaliador"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:mail.template,name:escodoo_hr_behavioral_assessment.mail_template_assessment_invitation
+msgid "Behavioral Assessment: Invitation"
+msgstr "Avaliação comportamental: convite"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:res.groups,name:escodoo_hr_behavioral_assessment.group_hr_behavioral_assessment_manager
+msgid "Behavioral Assessment: Manager"
+msgstr "Avaliação Comportamental: Gestor"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:mail.template,name:escodoo_hr_behavioral_assessment.mail_template_assessment_self
+msgid "Behavioral Assessment: Self-assessment"
+msgstr "Avaliação Comportamental: Autoavaliação"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_employee__behavioral_assessment_ids
+msgid "Behavioral Assessments"
+msgstr "Avaliações comportamentais"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_employee__behavioral_can_see_team
+msgid "Behavioral Can See Team"
+msgstr "Comportamental: pode ver a equipe"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_job__behavioral_enough
+msgid "Behavioral Enough"
+msgstr "Comportamental: suficiente"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_employee__behavioral_peer_enough
+msgid "Behavioral Peer Enough"
+msgstr "Comportamental: pares suficientes"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:hr_behavioral_assessment.questionary,name:escodoo_hr_behavioral_assessment.demo_questionary
+msgid "Behavioral Profile — Generic"
+msgstr "Perfil Comportamental — Genérico"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_employee__behavioral_team_enough
+msgid "Behavioral Team Enough"
+msgstr "Comportamental: equipe suficiente"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_employee__behavioral_upward_enough
+msgid "Behavioral Upward Enough"
+msgstr "Comportamental: subordinados suficientes"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:mail.template,subject:escodoo_hr_behavioral_assessment.mail_template_assessment_invitation
+msgid "Behavioral assessment: {{ object.questionary_id.name }}"
+msgstr "Avaliação comportamental: {{ object.questionary_id.name }}"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_consent__blocking
+msgid "Blocking"
+msgstr "Bloqueante"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.assessment_view_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields.selection,name:escodoo_hr_behavioral_assessment.selection__hr_behavioral_assessment_assessment__state__cancelled
+msgid "Cancelled"
+msgstr "Cancelada"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,help:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_consent__blocking
+msgid "Checked: the respondent cannot answer before accepting the term. Unchecked: the popup can be closed and the questionary can be answered."
+msgstr "Marcado: o respondente não pode responder antes de aceitar o termo. Desmarcado: o popup pode ser fechado e o questionário pode ser respondido."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_assessment_form
+msgid "Close"
+msgstr "Fechar"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.cycle_view_form
+msgid "Close Cycle"
+msgstr "Encerrar ciclo"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.cycle_view_form
+msgid "Close the cycle? No more answers will be accepted."
+msgstr "Encerrar o ciclo? Não serão aceitas mais respostas."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields.selection,name:escodoo_hr_behavioral_assessment.selection__hr_behavioral_assessment_cycle__state__closed
+msgid "Closed"
+msgstr "Encerrado"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__code
+msgid "Code"
+msgstr "Código"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:hr_behavioral_assessment.topic,name:escodoo_hr_behavioral_assessment.demo_topic_colaboracao
+msgid "Collaboration"
+msgstr "Colaboração"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:hr_behavioral_assessment.topic,name:escodoo_hr_behavioral_assessment.demo_topic_comunicacao
+msgid "Communication"
+msgstr "Comunicação"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model,name:escodoo_hr_behavioral_assessment.model_res_company
+msgid "Companies"
+msgstr "Empresas"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.assessment_view_form
+msgid "Compute Profile"
+msgstr "Calcular Perfil"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__date_done
+msgid "Concluded On"
+msgstr "Concluída em"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,help:escodoo_hr_behavioral_assessment.field_hr_employee__behavioral_score_count
+msgid "Concluded assessments about this employee, of any type."
+msgstr "Avaliações concluídas sobre este funcionário, de qualquer tipo."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,help:escodoo_hr_behavioral_assessment.field_hr_job__behavioral_count
+msgid "Concluded assessments of the employees holding this job."
+msgstr "Avaliações concluídas dos funcionários com este cargo."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,help:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_cycle__adherence_rate
+msgid "Concluded assessments over those sent, for the whole cycle."
+msgstr "Avaliações concluídas sobre as enviadas, em todo o ciclo."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,help:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_cycle__adherence_html
+msgid "Concluded assessments over those sent, per questionary of this cycle."
+msgstr "Avaliações concluídas sobre as enviadas, por questionário deste ciclo."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model,name:escodoo_hr_behavioral_assessment.model_res_config_settings
+msgid "Config Settings"
+msgstr "Configurações"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_assessment_form
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.questionary_view_form
+msgid "Consent"
+msgstr "Consentimento"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__consent_date
+msgid "Consent On"
+msgstr "Consentimento em"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model,name:escodoo_hr_behavioral_assessment.model_hr_behavioral_assessment_consent
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__consent_id
+msgid "Consent Term"
+msgstr "Termo de Consentimento"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.actions.act_window,name:escodoo_hr_behavioral_assessment.consent_action
+#: model:ir.ui.menu,name:escodoo_hr_behavioral_assessment.menu_hr_behavioral_assessment_consent
+msgid "Consent Terms"
+msgstr "Termos de consentimento"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.consent_view_form
+msgid "Consent Text"
+msgstr "Texto do consentimento"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_consent__content
+msgid "Content"
+msgstr "Conteúdo"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,help:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__consent_term_snapshot
+msgid "Copy of the consent term the respondent accepted, kept as proof."
+msgstr "Cópia do termo de consentimento aceito pelo respondente, guardada como comprovação."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_answer__create_uid
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__create_uid
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_consent__create_uid
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_cycle__create_uid
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_profile__create_uid
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_profile_topic__create_uid
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_question__create_uid
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__create_uid
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_scale__create_uid
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_topic__create_uid
+msgid "Created by"
+msgstr "Criado por"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_answer__create_date
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__create_date
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_consent__create_date
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_cycle__create_date
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_profile__create_date
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_profile_topic__create_date
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_question__create_date
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__create_date
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_scale__create_date
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_topic__create_date
+msgid "Created on"
+msgstr "Criado em"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__cycle_id
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_result__cycle_id
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.assessment_view_search
+msgid "Cycle"
+msgstr "Ciclo"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.actions.act_window,name:escodoo_hr_behavioral_assessment.cycle_action
+#: model:ir.ui.menu,name:escodoo_hr_behavioral_assessment.menu_hr_behavioral_assessment_cycles
+msgid "Cycles"
+msgstr "Ciclos"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__deadline
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_cycle__deadline
+msgid "Deadline"
+msgstr "Prazo"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_res_company__scale_id
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_res_config_settings__scale_id
+msgid "Default Scale"
+msgstr "Régua Padrão"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.res_config_settings_view_form
+msgid "Default answer scale for new questionaries."
+msgstr "Escala de resposta padrão para novos questionários."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields.selection,name:escodoo_hr_behavioral_assessment.selection__res_company__retention_action__delete
+msgid "Delete"
+msgstr "Excluir"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.hr_employee_search_behavioral_score
+msgid "Department"
+msgstr "Departamento"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:hr_behavioral_assessment.question,text:escodoo_hr_behavioral_assessment.demo_q_fb1
+msgid "Describe how you handle changes at work."
+msgstr "Descreva como você lida com mudanças no trabalho."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__description
+msgid "Description"
+msgstr "Descrição"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.questionary_view_form
+msgid "Description / Notes"
+msgstr "Descrição / Observações"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,help:escodoo_hr_behavioral_assessment.field_hr_employee__behavioral_team_count
+msgid "Direct reports with at least one concluded assessment."
+msgstr "Subordinados diretos com pelo menos uma avaliação concluída."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_answer__display_name
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__display_name
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_consent__display_name
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_cycle__display_name
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_profile__display_name
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_profile_topic__display_name
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_question__display_name
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__display_name
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_result__display_name
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_scale__display_name
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_topic__display_name
+msgid "Display Name"
+msgstr "Nome de Exibição"
+
+#. module: escodoo_hr_behavioral_assessment
+#. odoo-python
+#: code:addons/escodoo_hr_behavioral_assessment/models/cycle.py:0
+#: model:ir.model.fields.selection,name:escodoo_hr_behavioral_assessment.selection__hr_behavioral_assessment_assessment__state__done
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.assessment_view_search
+msgid "Done"
+msgstr "Concluída"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields.selection,name:escodoo_hr_behavioral_assessment.selection__hr_behavioral_assessment_assessment__state__draft
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.assessment_view_search
+msgid "Draft"
+msgstr "Rascunho"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,help:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__evaluate_upward
+msgid "Each employee answers about their direct manager."
+msgstr "Cada funcionário responde sobre o seu gestor direto."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,help:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__evaluate_peers
+msgid "Each employee is answered by the colleagues with the same manager."
+msgstr "Cada funcionário é avaliado pelos colegas com o mesmo gestor."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model,name:escodoo_hr_behavioral_assessment.model_hr_employee
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__employee_id
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_result__employee_id
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.assessment_view_search
+msgid "Employee"
+msgstr "Funcionário"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_res_company__employee_view_own
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_res_config_settings__employee_view_own
+msgid "Employee View Own"
+msgstr "Funcionário Vê o Próprio"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__evaluate_upward
+#: model:ir.model.fields.selection,name:escodoo_hr_behavioral_assessment.selection__hr_behavioral_assessment_assessment__evaluation_type__upward
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.assessment_view_search
+msgid "Employee evaluates manager"
+msgstr "Funcionário avalia o gestor"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.job_view_list_behavioral
+msgid "Employees"
+msgstr "Funcionários"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.res_config_settings_view_form
+msgid "Employees can see their own result."
+msgstr "Funcionários podem ver o próprio resultado."
+
+#. module: escodoo_hr_behavioral_assessment
+#. odoo-python
+#: code:addons/escodoo_hr_behavioral_assessment/models/hr_job.py:0
+msgid "Employees: %(name)s"
+msgstr "Funcionários: %(name)s"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_my_assessments
+msgid "Evaluate My Manager"
+msgstr "Avaliar Meu Gestor"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_my_assessments
+msgid "Evaluate My Peers"
+msgstr "Avaliar Meus Pares"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_assessment_form
+msgid "Evaluating:"
+msgstr "Avaliando:"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__evaluation_type
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_profile_topic__evaluation_type
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.assessment_view_search
+msgid "Evaluation Type"
+msgstr "Tipo de avaliação"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.questionary_view_form
+msgid "Evaluation Types"
+msgstr "Tipos de avaliação"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_my_results
+msgid "Evaluation by my manager"
+msgstr "Avaliação feita pelo meu gestor"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:hr_behavioral_assessment.scale,max_label:escodoo_hr_behavioral_assessment.demo_scale_010
+msgid "Excellent"
+msgstr "Excelente"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:hr_behavioral_assessment.topic,name:escodoo_hr_behavioral_assessment.demo_topic_feedback
+msgid "Feedback"
+msgstr "Feedback"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields.selection,name:escodoo_hr_behavioral_assessment.selection__hr_behavioral_assessment_question__type__free_text
+msgid "Free Text"
+msgstr "Texto Livre"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.res_config_settings_view_form
+msgid "General"
+msgstr "Geral"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.cycle_view_form
+msgid "Generate Assessments"
+msgstr "Gerar Avaliações"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields.selection,name:escodoo_hr_behavioral_assessment.selection__hr_behavioral_assessment_questionary__type__generic
+msgid "Generic"
+msgstr "Genérico"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.assessment_view_search
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.hr_employee_search_behavioral_score
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.question_view_compare_search
+msgid "Group By"
+msgstr "Agrupar por"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.hr_employee_view_form_behavioral
+msgid ""
+"Group results appear only with at least\n"
+"                        3 responses, to keep respondents anonymous."
+msgstr "Resultados de grupo aparecem somente com pelo menos 3 respostas, para manter os respondentes anônimos."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,help:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_result__team_score
+msgid "Hidden below 3 responses."
+msgstr "Oculto abaixo de 3 respostas."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.res_config_settings_view_form
+msgid "How managers see their team's profiles."
+msgstr "Como os gestores veem os perfis da equipe."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_my_results
+msgid "How my team evaluates my leadership. Averages only, shown with at least"
+msgstr "Como minha equipe avalia minha liderança. Somente médias, exibidas com pelo menos"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:hr_behavioral_assessment.question,text:escodoo_hr_behavioral_assessment.demo_q_res3
+msgid "I am easily shaken by criticism."
+msgstr "Me abalo facilmente com críticas."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:hr_behavioral_assessment.question,text:escodoo_hr_behavioral_assessment.demo_q_com3
+msgid "I avoid difficult conversations."
+msgstr "Evito conversas difíceis."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:hr_behavioral_assessment.question,text:escodoo_hr_behavioral_assessment.demo_q_com1
+msgid "I communicate clearly and objectively."
+msgstr "Me comunico de forma clara e objetiva."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_assessment_form
+msgid "I do not agree"
+msgstr "Não concordo"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:hr_behavioral_assessment.question,text:escodoo_hr_behavioral_assessment.demo_q_com2
+msgid "I find it easy to speak in public."
+msgstr "Tenho facilidade para falar em público."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_assessment_form
+msgid "I have read and agree"
+msgstr "Li e concordo"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:hr_behavioral_assessment.question,text:escodoo_hr_behavioral_assessment.demo_q_col2
+msgid "I help colleagues when they need it."
+msgstr "Ajudo colegas quando precisam."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:hr_behavioral_assessment.question,text:escodoo_hr_behavioral_assessment.demo_q_res2
+msgid "I persist in the face of obstacles."
+msgstr "Persisto diante de obstáculos."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:hr_behavioral_assessment.question,text:escodoo_hr_behavioral_assessment.demo_q_col3
+msgid "I prefer to work alone."
+msgstr "Prefiro trabalhar sozinho."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:hr_behavioral_assessment.question,text:escodoo_hr_behavioral_assessment.demo_q_res1
+msgid "I stay calm under pressure."
+msgstr "Mantenho a calma sob pressão."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:hr_behavioral_assessment.question,text:escodoo_hr_behavioral_assessment.demo_q_col1
+msgid "I work well in a team."
+msgstr "Trabalho bem em equipe."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_answer__id
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__id
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_consent__id
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_cycle__id
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_profile__id
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_profile_topic__id
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_question__id
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__id
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_result__id
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_scale__id
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_topic__id
+msgid "ID"
+msgstr "ID"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields.selection,name:escodoo_hr_behavioral_assessment.selection__hr_behavioral_assessment_assessment__state__in_progress
+msgid "In Progress"
+msgstr "Em Andamento"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_question__inverted
+msgid "Inverted"
+msgstr "Invertida"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__job_id
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.assessment_view_search
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.hr_employee_search_behavioral_score
+msgid "Job"
+msgstr "Cargo"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model,name:escodoo_hr_behavioral_assessment.model_hr_job
+msgid "Job Position"
+msgstr "Cargo"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__is_last
+msgid "Last Assessment"
+msgstr "Última avaliação"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_answer__write_uid
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__write_uid
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_consent__write_uid
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_cycle__write_uid
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_profile__write_uid
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_profile_topic__write_uid
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_question__write_uid
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__write_uid
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_scale__write_uid
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_topic__write_uid
+msgid "Last Updated by"
+msgstr "Última atualização por"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_answer__write_date
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__write_date
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_consent__write_date
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_cycle__write_date
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_profile__write_date
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_profile_topic__write_date
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_question__write_date
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__write_date
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_scale__write_date
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_topic__write_date
+msgid "Last Updated on"
+msgstr "Última atualização em"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.assessment_view_search
+msgid "Last assessment only"
+msgstr "Somente a última avaliação"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__leader_id
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.assessment_view_search
+msgid "Leader"
+msgstr "Liderança"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:hr_behavioral_assessment.scale,name:escodoo_hr_behavioral_assessment.demo_scale_likert4
+msgid "Likert 1 to 4"
+msgstr "Likert 1 a 4"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_result__manager_score
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.hr_employee_search_behavioral_score
+msgid "Manager"
+msgstr "Gestor"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_res_company__manager_visibility
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_res_config_settings__manager_visibility
+msgid "Manager Visibility"
+msgstr "Visibilidade do Gestor"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__evaluate_manager
+#: model:ir.model.fields.selection,name:escodoo_hr_behavioral_assessment.selection__hr_behavioral_assessment_assessment__evaluation_type__manager
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.assessment_view_search
+msgid "Manager evaluates employee"
+msgstr "Gestor avalia funcionário"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_employee__behavioral_manager_score
+msgid "Manager evaluation"
+msgstr "Avaliação do gestor"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_scale__max_label
+msgid "Max Label"
+msgstr "Rótulo Máximo"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_scale__max_value
+msgid "Max Value"
+msgstr "Valor Máximo"
+
+#. module: escodoo_hr_behavioral_assessment
+#. odoo-python
+#: code:addons/escodoo_hr_behavioral_assessment/models/scale.py:0
+msgid "Maximum value must be greater than minimum value."
+msgstr "O valor máximo deve ser maior que o valor mínimo."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_scale__min_label
+msgid "Min Label"
+msgstr "Rótulo Mínimo"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_scale__min_value
+msgid "Min Value"
+msgstr "Valor Mínimo"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_res_company__minimum_group_responses
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_res_config_settings__minimum_group_responses
+msgid "Minimum Group Responses"
+msgstr "Mínimo de respostas por grupo"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.res_config_settings_view_form
+msgid "Minimum responses before a team or peer average is shown. Lower values reduce anonymity."
+msgstr "Mínimo de respostas antes de mostrar a média da equipe ou dos pares. Valores menores reduzem o anonimato."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.res_config_settings_view_form
+msgid "Months to keep data after the employee leaves."
+msgstr "Meses para manter os dados após o desligamento do funcionário."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_my_assessments
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_my_results
+msgid "My results"
+msgstr "Meus resultados"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_my_results
+msgid "My team (average)"
+msgstr "Minha equipe (média)"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_consent__name
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_cycle__name
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__name
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_scale__name
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_topic__name
+msgid "Name"
+msgstr "Nome"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields.selection,name:escodoo_hr_behavioral_assessment.selection__res_company__manager_visibility__none
+msgid "No Access"
+msgstr "Sem Acesso"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_my_assessments
+msgid "No pending evaluation of your manager."
+msgstr "Nenhuma avaliação do seu gestor pendente."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_my_assessments
+msgid "No pending peer evaluation."
+msgstr "Nenhuma avaliação de par pendente."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_my_assessments
+msgid "No pending self-assessment."
+msgstr "Nenhuma auto-avaliação pendente."
+
+#. module: escodoo_hr_behavioral_assessment
+#. odoo-python
+#: code:addons/escodoo_hr_behavioral_assessment/models/cycle.py:0
+msgid "No questionary in this cycle."
+msgstr "Nenhum questionário neste ciclo."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_my_results
+msgid "No released results yet."
+msgstr "Nenhum resultado liberado ainda."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_my_results
+msgid "No released team evaluation yet."
+msgstr "Nenhuma avaliação de equipe liberada ainda."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_my_results
+msgid "Not enough responses to show the average yet."
+msgstr "Ainda não há respostas suficientes para mostrar a média."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields.selection,name:escodoo_hr_behavioral_assessment.selection__hr_behavioral_assessment_question__type__objective
+msgid "Objective"
+msgstr "Objetiva"
+
+#. module: escodoo_hr_behavioral_assessment
+#. odoo-python
+#: code:addons/escodoo_hr_behavioral_assessment/models/cycle.py:0
+msgid "Only closed cycles can be released."
+msgstr "Somente ciclos encerrados podem ser liberados."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,help:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__job_ids
+msgid "Only employees holding one of these jobs can answer this questionary. Leave empty to allow any job."
+msgstr "Somente funcionários com um destes cargos podem responder este questionário. Deixe vazio para permitir qualquer cargo."
+
+#. module: escodoo_hr_behavioral_assessment
+#. odoo-python
+#: code:addons/escodoo_hr_behavioral_assessment/models/cycle.py:0
+msgid "Only open cycles can be closed."
+msgstr "Somente ciclos abertos podem ser encerrados."
+
+#. module: escodoo_hr_behavioral_assessment
+#. odoo-python
+#: code:addons/escodoo_hr_behavioral_assessment/models/cycle.py:0
+msgid "Only open cycles can generate assessments."
+msgstr "Somente ciclos abertos podem gerar avaliações."
+
+#. module: escodoo_hr_behavioral_assessment
+#. odoo-python
+#: code:addons/escodoo_hr_behavioral_assessment/models/cycle.py:0
+msgid "Only open cycles can send assessments."
+msgstr "Somente ciclos abertos podem enviar avaliações."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields.selection,name:escodoo_hr_behavioral_assessment.selection__hr_behavioral_assessment_cycle__state__open
+msgid "Open"
+msgstr "Aberto"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,help:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_cycle__state
+msgid "Open: people answer. Closed: no more answers, profiles computed. Released: results are visible and nothing can change any more."
+msgstr "Aberto: as pessoas respondem. Encerrado: não há mais respostas e as notas são calculadas. Liberado: os resultados ficam visíveis e nada mais pode ser alterado."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__overall_score
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_profile__overall_score
+msgid "Overall Score"
+msgstr "Nota geral"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_employee__behavioral_peer_average
+msgid "Peer Average"
+msgstr "Média dos pares"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_employee__behavioral_peer_count
+msgid "Peer Responses"
+msgstr "Respostas dos pares"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__evaluate_peers
+#: model:ir.model.fields.selection,name:escodoo_hr_behavioral_assessment.selection__hr_behavioral_assessment_assessment__evaluation_type__peers
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.assessment_view_search
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.hr_employee_view_form_behavioral
+msgid "Peer evaluation"
+msgstr "Avaliação dos pares"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_my_results
+msgid "Peer evaluation (average)"
+msgstr "Avaliação dos pares (média)"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.assessment_view_search
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_my_assessments
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_my_results
+msgid "Pending"
+msgstr "Pendente"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_assessment_form
+msgid "Please answer all the questions before submitting."
+msgstr "Responda todas as perguntas antes de enviar."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_assessment_form
+msgid "Please read the consent term before answering."
+msgstr "Leia o termo de consentimento antes de responder."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,help:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__consent_id
+msgid "Popup shown when the respondent opens this questionary. Leave empty when no consent is needed."
+msgstr "Popup exibido quando o respondente abre este questionário. Deixe vazio quando não for necessário consentimento."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__portal_url
+msgid "Portal Url"
+msgstr "URL do portal"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__profile_id
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_profile_topic__profile_id
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.assessment_view_form
+msgid "Profile"
+msgstr "Perfil"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model,name:escodoo_hr_behavioral_assessment.model_hr_behavioral_assessment_profile_topic
+msgid "Profile Topic Score"
+msgstr "Pontuação do Tópico do Perfil"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_res_company__prompt_template
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_res_config_settings__prompt_template
+msgid "Prompt Template"
+msgstr "Template do Prompt"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_answer__question_id
+msgid "Question"
+msgstr "Pergunta"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_consent__questionary_ids
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_cycle__questionary_ids
+msgid "Questionaries"
+msgstr "Questionários"
+
+#. module: escodoo_hr_behavioral_assessment
+#. odoo-python
+#: code:addons/escodoo_hr_behavioral_assessment/models/cycle.py:0
+#: model:ir.actions.act_window,name:escodoo_hr_behavioral_assessment.questionary_action
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__questionary_id
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_question__questionary_id
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_result__questionary_id
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_topic__questionary_id
+#: model:ir.ui.menu,name:escodoo_hr_behavioral_assessment.menu_hr_behavioral_assessment_questionary
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.assessment_view_search
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.question_view_compare_search
+msgid "Questionary"
+msgstr "Questionários"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.actions.act_window,name:escodoo_hr_behavioral_assessment.question_compare_action
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_topic__question_ids
+#: model:ir.ui.menu,name:escodoo_hr_behavioral_assessment.menu_hr_behavioral_assessment_questions
+msgid "Questions"
+msgstr "Perguntas"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_assessment_form
+msgid "Read the consent term"
+msgstr "Ler o termo de consentimento"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__name
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.assessment_view_search
+msgid "Reference"
+msgstr "Referência"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__cycle_release_date
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_cycle__release_date
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_result__release_date
+msgid "Release Date"
+msgstr "Data de liberação"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.cycle_view_form
+msgid "Release Results"
+msgstr "Liberar resultados"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.res_config_settings_view_form
+msgid "Release the result only after a feedback session."
+msgstr "Liberar o resultado somente após uma sessão de devolutiva."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.cycle_view_form
+msgid "Release the results? After that nothing in this cycle can be changed."
+msgstr "Liberar os resultados? Depois disso nada deste ciclo poderá ser alterado."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields.selection,name:escodoo_hr_behavioral_assessment.selection__hr_behavioral_assessment_cycle__state__released
+msgid "Released"
+msgstr "Liberado"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.ui.menu,name:escodoo_hr_behavioral_assessment.menu_hr_behavioral_assessment_reports
+msgid "Reports"
+msgstr "Relatórios"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_res_company__require_feedback_session
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_res_config_settings__require_feedback_session
+msgid "Require Feedback Session"
+msgstr "Exigir Sessão de Devolutiva"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.assessment_view_form
+msgid "Resend Invitation"
+msgstr "Reenviar convite"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:hr_behavioral_assessment.topic,name:escodoo_hr_behavioral_assessment.demo_topic_resiliencia
+msgid "Resilience"
+msgstr "Resiliência"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__respondent_id
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.assessment_view_search
+msgid "Respondent"
+msgstr "Respondente"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__respondent_email
+msgid "Respondent Email"
+msgstr "E-mail do respondente"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__job_ids
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.questionary_view_form
+msgid "Respondent Jobs"
+msgstr "Cargos respondentes"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__responsible_id
+msgid "Responsible"
+msgstr "Responsável"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_employee__behavioral_result_ids
+msgid "Results"
+msgstr "Resultados"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.actions.act_window,name:escodoo_hr_behavioral_assessment.results_action
+#: model:ir.ui.menu,name:escodoo_hr_behavioral_assessment.menu_hr_behavioral_assessment_results
+msgid "Results by Cycle"
+msgstr "Resultados por ciclo"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.hr_employee_view_form_behavioral
+msgid "Results by cycle"
+msgstr "Resultados por ciclo"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.res_config_settings_view_form
+msgid "Retention"
+msgstr "Retenção"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_res_company__retention_action
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_res_config_settings__retention_action
+msgid "Retention Action"
+msgstr "Ação de Retenção"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_res_company__retention_auto_delete
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_res_config_settings__retention_auto_delete
+msgid "Retention Auto Delete"
+msgstr "Exclusão Automática na Retenção"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_res_company__retention_employee_months
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_res_config_settings__retention_employee_months
+msgid "Retention Employee Months"
+msgstr "Meses de Retenção do Funcionário"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_res_company__retention_scope
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_res_config_settings__retention_scope
+msgid "Retention Scope"
+msgstr "Escopo da Retenção"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:hr_behavioral_assessment.questionary,description:escodoo_hr_behavioral_assessment.demo_questionary
+msgid ""
+"Sample questionnaire to map communication, collaboration and\n"
+"            resilience."
+msgstr "Questionário de exemplo para mapear comunicação, colaboração e resiliência."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__scale_id
+msgid "Scale"
+msgstr "Régua"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_profile_topic__score
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_employee__behavioral_score
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_my_results
+msgid "Score"
+msgstr "Pontuação"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:hr_behavioral_assessment.scale,name:escodoo_hr_behavioral_assessment.demo_scale_010
+msgid "Score 0 to 10"
+msgstr "Nota 0 a 10"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.actions.act_window,name:escodoo_hr_behavioral_assessment.assessment_panel_action
+#: model:ir.ui.menu,name:escodoo_hr_behavioral_assessment.menu_hr_behavioral_assessment_panel
+msgid "Score Panel"
+msgstr "Painel de notas"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_employee__behavioral_team_count
+msgid "Scored Team Members"
+msgstr "Membros da equipe avaliados"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.actions.act_window,name:escodoo_hr_behavioral_assessment.employee_scores_action
+#: model:ir.ui.menu,name:escodoo_hr_behavioral_assessment.menu_hr_behavioral_assessment_scores
+msgid "Scores by Employee"
+msgstr "Notas por funcionário"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.actions.act_window,name:escodoo_hr_behavioral_assessment.leader_scores_action
+#: model:ir.ui.menu,name:escodoo_hr_behavioral_assessment.menu_hr_behavioral_assessment_leader_scores
+msgid "Scores by Leader"
+msgstr "Notas por liderança"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_employee__behavioral_topic_score_ids
+msgid "Scores by Topic"
+msgstr "Notas por tópico"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.hr_employee_view_form_behavioral
+msgid "Scores by topic"
+msgstr "Notas por tópico"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_employee__behavioral_direct_assessment_ids
+msgid "Self and Manager Assessments"
+msgstr "Autoavaliações e avaliações do gestor"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__evaluate_self
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_result__self_score
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_employee__behavioral_self_score
+#: model:ir.model.fields.selection,name:escodoo_hr_behavioral_assessment.selection__hr_behavioral_assessment_assessment__evaluation_type__self
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.assessment_view_search
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_my_assessments
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_my_results
+msgid "Self-assessment"
+msgstr "Auto-avaliação"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_my_home_assessment
+msgid "Self-assessment and evaluation of your manager"
+msgstr "Auto-avaliação e avaliação do seu gestor"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.hr_employee_view_form_behavioral
+msgid "Self-assessment and manager evaluation"
+msgstr "Autoavaliação e avaliação do gestor"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:mail.template,subject:escodoo_hr_behavioral_assessment.mail_template_assessment_self
+msgid "Self-assessment: {{ object.questionary_id.name }}"
+msgstr "Autoavaliação: {{ object.questionary_id.name }}"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.assessment_view_form
+msgid "Send"
+msgstr "Enviar"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.cycle_view_form
+msgid "Send Drafts"
+msgstr "Enviar rascunhos"
+
+#. module: escodoo_hr_behavioral_assessment
+#. odoo-python
+#: code:addons/escodoo_hr_behavioral_assessment/models/cycle.py:0
+#: model:ir.model.fields.selection,name:escodoo_hr_behavioral_assessment.selection__hr_behavioral_assessment_assessment__state__sent
+msgid "Sent"
+msgstr "Enviada"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__date_sent
+msgid "Sent On"
+msgstr "Enviada em"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_question__sequence
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_topic__sequence
+msgid "Sequence"
+msgstr "Sequência"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,help:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_question__topic_weight
+#: model:ir.model.fields,help:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_topic__weight
+msgid "Share of the questionary's overall score. Topics of the same questionary should add up to 100%."
+msgstr "Peso do tópico na nota geral do questionário. Os tópicos de um mesmo questionário devem somar 100%."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,help:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_consent__content
+msgid "Shown as a popup when the respondent opens a questionary that uses this term."
+msgstr "Exibido como popup quando o respondente abre um questionário que usa este termo."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_cycle__date_start
+msgid "Start"
+msgstr "Início"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__state
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_cycle__state
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.assessment_view_search
+msgid "State"
+msgstr "Estado"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:hr_behavioral_assessment.scale,max_label:escodoo_hr_behavioral_assessment.demo_scale_likert4
+msgid "Strongly agree"
+msgstr "Concordo totalmente"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:hr_behavioral_assessment.scale,min_label:escodoo_hr_behavioral_assessment.demo_scale_likert4
+msgid "Strongly disagree"
+msgstr "Discordo totalmente"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_assessment_form
+msgid "Submit"
+msgstr "Enviar"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_employee__behavioral_upward_average
+msgid "Subordinate Average"
+msgstr "Média dos subordinados"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_employee__behavioral_upward_count
+msgid "Subordinate Responses"
+msgstr "Respostas dos subordinados"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.hr_employee_view_form_behavioral
+msgid "Subordinate evaluation"
+msgstr "Avaliação dos subordinados"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_result__team_score
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.hr_employee_view_form_behavioral
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.hr_employee_view_list_behavioral_leader
+msgid "Team"
+msgstr "Equipe"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_result__team_count
+msgid "Team Count"
+msgstr "Quantidade da equipe"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_employee__behavioral_team_score
+msgid "Team Score"
+msgstr "Nota da equipe"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,help:escodoo_hr_behavioral_assessment.field_res_company__minimum_group_responses
+#: model:ir.model.fields,help:escodoo_hr_behavioral_assessment.field_res_config_settings__minimum_group_responses
+msgid "Team and peer averages are shown only with at least this many responses. Lower it to show averages with fewer people (less anonymity)."
+msgstr "Médias da equipe e dos pares só aparecem com pelo menos esta quantidade de respostas. Diminua para mostrar médias com menos pessoas (menos anonimato)."
+
+#. module: escodoo_hr_behavioral_assessment
+#. odoo-python
+#: code:addons/escodoo_hr_behavioral_assessment/models/hr_employee.py:0
+msgid "Team of %(name)s"
+msgstr "Equipe de %(name)s"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.hr_employee_view_form_behavioral
+msgid ""
+"Team results appear only with enough responses (set in\n"
+"                        Behavioral Assessment settings), to keep respondents anonymous."
+msgstr "Resultados da equipe aparecem somente com respostas suficientes (definido nas configurações de Behavioral Assessment), para manter os respondentes anônimos."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_question__text
+msgid "Text"
+msgstr "Texto"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_answer__value_text
+msgid "Text Answer"
+msgstr "Resposta em Texto"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,help:escodoo_hr_behavioral_assessment.field_hr_employee__behavioral_can_see_team
+msgid "The Team tab is shown to the employee's own record and to the Behavioral Assessment managers."
+msgstr "A aba Equipe aparece na ficha do próprio funcionário e para os gestores de Behavioral Assessment."
+
+#. module: escodoo_hr_behavioral_assessment
+#. odoo-python
+#: code:addons/escodoo_hr_behavioral_assessment/models/answer.py:0
+msgid "The cycle is closed: answers can no longer be changed."
+msgstr "O ciclo está encerrado: as respostas não podem mais ser alteradas."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,help:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__evaluate_manager
+msgid "The direct manager answers about each employee."
+msgstr "O gestor direto responde sobre cada funcionário."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,help:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__is_last
+msgid "The most recent concluded assessment of the employee for each evaluation type."
+msgstr "A avaliação concluída mais recente do funcionário em cada tipo de avaliação."
+
+#. module: escodoo_hr_behavioral_assessment
+#. odoo-python
+#: code:addons/escodoo_hr_behavioral_assessment/models/assessment.py:0
+msgid "The respondent %s has no e-mail. Set the work e-mail of the employee or the e-mail of its user."
+msgstr "O respondente %s não tem e-mail. Informe o e-mail de trabalho do funcionário ou o e-mail do usuário dele."
+
+#. module: escodoo_hr_behavioral_assessment
+#. odoo-python
+#: code:addons/escodoo_hr_behavioral_assessment/models/assessment.py:0
+msgid "The results of a released cycle can no longer be changed."
+msgstr "Os resultados de um ciclo liberado não podem mais ser alterados."
+
+#. module: escodoo_hr_behavioral_assessment
+#. odoo-python
+#: code:addons/escodoo_hr_behavioral_assessment/models/topic.py:0
+msgid "The topic weights of a questionary cannot add up to more than 100%."
+msgstr "Os pesos dos tópicos de um questionário não podem somar mais de 100%."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_profile_topic__topic_id
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_question__topic_id
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_my_results
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.question_view_compare_search
+msgid "Topic"
+msgstr "Tópico"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_profile__profile_topic_ids
+msgid "Topic Scores"
+msgstr "Pontuações do Tópico"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_question__topic_weight
+msgid "Topic Weight (%)"
+msgstr "Peso do tópico (%)"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,help:escodoo_hr_behavioral_assessment.field_hr_employee__behavioral_topic_score_ids
+msgid "Topic scores of the self-assessment and the manager's evaluation, with the same visibility as the list above."
+msgstr "Notas por tópico da autoavaliação e da avaliação do gestor, com a mesma visibilidade da lista acima."
+
+#. module: escodoo_hr_behavioral_assessment
+#. odoo-python
+#: code:addons/escodoo_hr_behavioral_assessment/models/topic.py:0
+msgid "Topic weight cannot be negative."
+msgstr "O peso do tópico não pode ser negativo."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__topic_ids
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.questionary_view_form
+msgid "Topics"
+msgstr "Tópicos"
+
+#. module: escodoo_hr_behavioral_assessment
+#. odoo-python
+#: code:addons/escodoo_hr_behavioral_assessment/models/cycle.py:0
+msgid "Total"
+msgstr "Total"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_question__type
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_questionary__type
+msgid "Type"
+msgstr "Tipo"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.consent_view_form
+msgid "Used by"
+msgstr "Usado por"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_answer__value
+msgid "Value"
+msgstr "Valor"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:hr_behavioral_assessment.scale,min_label:escodoo_hr_behavioral_assessment.demo_scale_010
+msgid "Very low"
+msgstr "Muito baixo"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.res_config_settings_view_form
+msgid "Visibility"
+msgstr "Visibilidade"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,field_description:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_topic__weight
+msgid "Weight (%)"
+msgstr "Peso (%)"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.res_config_settings_view_form
+msgid "What is processed on expiry."
+msgstr "O que é processado ao vencer."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,help:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__date_done
+msgid "When the answers were submitted and the profile computed."
+msgstr "Quando as respostas foram enviadas e a nota calculada."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields,help:escodoo_hr_behavioral_assessment.field_hr_behavioral_assessment_assessment__respondent_id
+msgid "Who answers the questionnaire. Defaults to the employee (self-assessment); set a different person for two-way feedback."
+msgstr "Quem responde o questionário. Por padrão é o próprio funcionário (autoavaliação); informe outra pessoa para feedback em dois sentidos."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields.selection,name:escodoo_hr_behavioral_assessment.selection__res_company__manager_visibility__with_consent
+msgid "With Consent"
+msgstr "Com Consentimento"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model:ir.model.fields.selection,name:escodoo_hr_behavioral_assessment.selection__res_company__manager_visibility__without_consent
+msgid "Without Consent"
+msgstr "Sem Consentimento"
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_no_access
+msgid "You do not have access to behavioral assessments."
+msgstr "Você não tem acesso a avaliações comportamentais."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_my_assessments
+msgid "You have no assessments to answer."
+msgstr "Você não tem avaliações para responder."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_my_results
+msgid "responses."
+msgstr "respostas."
+
+#. module: escodoo_hr_behavioral_assessment
+#: model_terms:ir.ui.view,arch_db:escodoo_hr_behavioral_assessment.portal_my_results
+msgid "— overall score:"
+msgstr "— nota geral:"
