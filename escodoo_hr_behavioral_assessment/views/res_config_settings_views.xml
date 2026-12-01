@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Escodoo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field
+            name="name"
+        >res.config.settings.view.form.hr.behavioral.assessment</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app
+                    data-string="Behavioral Assessment"
+                    string="Behavioral Assessment"
+                    name="hr_behavioral_assessment"
+                >
+                    <block title="General" name="general">
+                        <setting help="Default answer scale for new questionaries.">
+                            <field name="scale_id" />
+                        </setting>
+                        <setting
+                            help="Minimum responses before a team or peer average is shown. Lower values reduce anonymity."
+                        >
+                            <field name="minimum_group_responses" />
+                        </setting>
+                    </block>
+                    <block title="Retention" name="retention">
+                        <setting help="Automatically process expired data.">
+                            <field name="retention_auto_delete" />
+                        </setting>
+                        <setting help="Months to keep data after the employee leaves.">
+                            <field name="retention_employee_months" />
+                        </setting>
+                        <setting help="Anonymize or delete expired data.">
+                            <field name="retention_action" />
+                        </setting>
+                        <setting help="What is processed on expiry.">
+                            <field name="retention_scope" />
+                        </setting>
+                    </block>
+                    <block title="Visibility" name="visibility">
+                        <setting help="How managers see their team's profiles.">
+                            <field name="manager_visibility" />
+                        </setting>
+                        <setting help="Employees can see their own result.">
+                            <field name="employee_view_own" />
+                        </setting>
+                        <setting
+                            help="Release the result only after a feedback session."
+                        >
+                            <field name="require_feedback_session" />
+                        </setting>
+                    </block>
+                    <block title="AI Prompt" name="prompt">
+                        <setting
+                            help="AI prompt template (placeholders: {topic_name}, {score}, {band})."
+                        >
+                            <field name="prompt_template" />
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

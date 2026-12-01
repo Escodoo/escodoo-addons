@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Escodoo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="scale_action" model="ir.actions.act_window">
+        <field name="name">Answer Scales</field>
+        <field name="res_model">hr_behavioral_assessment.scale</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="questionary_action" model="ir.actions.act_window">
+        <field name="name">Questionary</field>
+        <field name="res_model">hr_behavioral_assessment.questionary</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="assessment_action" model="ir.actions.act_window">
+        <field name="name">Assessments</field>
+        <field name="res_model">hr_behavioral_assessment.assessment</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_hr_behavioral_assessment_root"
+        name="Behavioral Assessment"
+        groups="escodoo_hr_behavioral_assessment.group_hr_behavioral_assessment_manager"
+        sequence="90"
+    />
+
+    <menuitem
+        id="menu_hr_behavioral_assessment_cycles"
+        name="Cycles"
+        parent="menu_hr_behavioral_assessment_root"
+        action="cycle_action"
+        groups="escodoo_hr_behavioral_assessment.group_hr_behavioral_assessment_manager"
+        sequence="15"
+    />
+
+    <menuitem
+        id="menu_hr_behavioral_assessment_reports"
+        name="Reports"
+        parent="menu_hr_behavioral_assessment_root"
+        sequence="45"
+    />
+
+    <menuitem
+        id="menu_hr_behavioral_assessment_questions"
+        name="Questions"
+        parent="menu_hr_behavioral_assessment_root"
+        action="question_compare_action"
+        groups="escodoo_hr_behavioral_assessment.group_hr_behavioral_assessment_manager"
+        sequence="11"
+    />
+
+    <menuitem
+        id="menu_hr_behavioral_assessment_questionary"
+        name="Questionary"
+        parent="menu_hr_behavioral_assessment_root"
+        action="questionary_action"
+        sequence="10"
+    />
+
+    <menuitem
+        id="menu_hr_behavioral_assessment_consent"
+        name="Consent Terms"
+        parent="menu_hr_behavioral_assessment_root"
+        action="consent_action"
+        sequence="25"
+    />
+
+    <menuitem
+        id="menu_hr_behavioral_assessment_scale"
+        name="Answer Scales"
+        parent="menu_hr_behavioral_assessment_root"
+        action="scale_action"
+        sequence="20"
+    />
+
+    <menuitem
+        id="menu_hr_behavioral_assessment_assessment"
+        name="Assessments"
+        parent="menu_hr_behavioral_assessment_root"
+        action="assessment_action"
+        sequence="30"
+    />
+
+    <record id="results_action" model="ir.actions.act_window">
+        <field name="name">Results by Cycle</field>
+        <field name="res_model">hr_behavioral_assessment.assessment</field>
+        <field name="view_mode">pivot</field>
+        <field name="view_id" ref="assessment_view_results_pivot" />
+        <field name="context">{'pivot_measures': ['overall_score']}</field>
+    </record>
+
+    <record id="adherence_action" model="ir.actions.act_window">
+        <field name="name">Adherence</field>
+        <field name="res_model">hr_behavioral_assessment.assessment</field>
+        <field name="view_mode">pivot,list,form</field>
+        <field name="view_id" ref="assessment_view_pivot" />
+        <field name="context">{'pivot_measures': ['adherence', '__count']}</field>
+    </record>
+
+    <record id="job_average_action" model="ir.actions.act_window">
+        <field name="name">Average by Job</field>
+        <field name="res_model">hr.job</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="job_view_list_behavioral" />
+    </record>
+
+    <menuitem
+        id="menu_hr_behavioral_assessment_panel"
+        name="Score Panel"
+        parent="menu_hr_behavioral_assessment_reports"
+        action="assessment_panel_action"
+        groups="escodoo_hr_behavioral_assessment.group_hr_behavioral_assessment_manager"
+        sequence="5"
+    />
+
+    <menuitem
+        id="menu_hr_behavioral_assessment_job_average"
+        name="Average by Job"
+        parent="menu_hr_behavioral_assessment_reports"
+        action="job_average_action"
+        sequence="20"
+    />
+
+    <menuitem
+        id="menu_hr_behavioral_assessment_results"
+        name="Results by Cycle"
+        parent="menu_hr_behavioral_assessment_reports"
+        action="results_action"
+        groups="escodoo_hr_behavioral_assessment.group_hr_behavioral_assessment_manager"
+        sequence="5"
+    />
+
+    <menuitem
+        id="menu_hr_behavioral_assessment_leader_scores"
+        name="Scores by Leader"
+        parent="menu_hr_behavioral_assessment_reports"
+        action="leader_scores_action"
+        groups="escodoo_hr_behavioral_assessment.group_hr_behavioral_assessment_manager"
+        sequence="25"
+    />
+
+    <menuitem
+        id="menu_hr_behavioral_assessment_scores"
+        name="Scores by Employee"
+        parent="menu_hr_behavioral_assessment_reports"
+        action="employee_scores_action"
+        groups="escodoo_hr_behavioral_assessment.group_hr_behavioral_assessment_manager"
+        sequence="30"
+    />
+
+    <menuitem
+        id="menu_hr_behavioral_assessment_adherence"
+        name="Adherence"
+        parent="menu_hr_behavioral_assessment_reports"
+        action="adherence_action"
+        sequence="10"
+    />
+</odoo>
