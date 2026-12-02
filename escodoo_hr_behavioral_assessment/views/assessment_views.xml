@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 Escodoo
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="assessment_view_list" model="ir.ui.view">
+        <field name="name">hr.behavioral.assessment.assessment.list</field>
+        <field name="model">hr_behavioral_assessment.assessment</field>
+        <field name="arch" type="xml">
+            <list create="false">
+                <field name="cycle_id" />
+                <field name="questionary_id" />
+                <field name="cycle_release_date" />
+                <field name="employee_id" />
+                <field name="respondent_id" />
+                <field name="deadline" />
+                <field name="state" />
+            </list>
+        </field>
+    </record>
+
+    <record id="assessment_view_pivot" model="ir.ui.view">
+        <field name="name">hr.behavioral.assessment.assessment.pivot</field>
+        <field name="model">hr_behavioral_assessment.assessment</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="questionary_id" type="row" />
+                <field name="evaluation_type" type="row" />
+                <field name="state" type="col" />
+                <field name="adherence" type="measure" />
+            </pivot>
+        </field>
+    </record>
+
+    <record id="job_view_list_behavioral" model="ir.ui.view">
+        <field name="name">hr.job.list.behavioral.assessment</field>
+        <field name="model">hr.job</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false">
+                <field name="name" />
+                <field name="behavioral_count" />
+                <field name="behavioral_enough" column_invisible="True" />
+                <field name="behavioral_average" invisible="not behavioral_enough" />
+                <button
+                    name="action_view_employees"
+                    type="object"
+                    string="Employees"
+                    icon="fa-users"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="assessment_view_results_pivot" model="ir.ui.view">
+        <field name="name">hr.behavioral.assessment.assessment.results.pivot</field>
+        <field name="model">hr_behavioral_assessment.assessment</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="employee_id" type="row" />
+                <field name="evaluation_type" type="row" />
+                <field name="cycle_id" type="col" />
+                <field name="cycle_release_date" type="col" />
+                <field name="overall_score" type="measure" />
+            </pivot>
+        </field>
+    </record>
+
+    <record id="assessment_view_form" model="ir.ui.view">
+        <field name="name">hr.behavioral.assessment.assessment.form</field>
+        <field name="model">hr_behavioral_assessment.assessment</field>
+        <field name="arch" type="xml">
+            <form create="false">
+                <header>
+                    <button
+                        name="action_send"
+                        type="object"
+                        string="Send"
+                        invisible="state != 'draft'"
+                    />
+                    <button
+                        name="action_resend_invitation"
+                        type="object"
+                        string="Resend Invitation"
+                        invisible="state not in ['sent', 'in_progress']"
+                    />
+                    <button
+                        name="action_compute_profile"
+                        type="object"
+                        string="Compute Profile"
+                        invisible="state not in ['sent', 'in_progress', 'answered']"
+                    />
+                    <button
+                        name="action_cancel"
+                        type="object"
+                        string="Cancel"
+                        invisible="state not in ['draft', 'sent', 'in_progress']"
+                    />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" />
+                            <field name="questionary_id" readonly="1" />
+                            <field name="cycle_id" readonly="1" />
+                            <field name="employee_id" readonly="1" />
+                            <field name="respondent_id" readonly="1" />
+                        </group>
+                        <group>
+                            <field name="responsible_id" />
+                            <field name="deadline" />
+                            <field name="consent_date" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Answers" name="answers">
+                            <field name="answer_ids">
+                                <list editable="bottom">
+                                    <field name="question_id" />
+                                    <field name="value" />
+                                    <field name="value_text" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Profile" name="profile">
+                            <field name="profile_id" readonly="1" />
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="assessment_view_search" model="ir.ui.view">
+        <field name="name">hr.behavioral.assessment.assessment.search</field>
+        <field name="model">hr_behavioral_assessment.assessment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Reference" />
+                <field name="employee_id" />
+                <field name="respondent_id" />
+                <field name="questionary_id" />
+                <field name="cycle_id" />
+                <field name="leader_id" />
+                <field name="job_id" />
+                <filter
+                    name="filter_last"
+                    string="Last assessment only"
+                    domain="[('is_last', '=', True)]"
+                />
+                <separator />
+                <filter
+                    name="filter_draft"
+                    string="Draft"
+                    domain="[('state', '=', 'draft')]"
+                />
+                <filter
+                    name="filter_pending"
+                    string="Pending"
+                    domain="[('state', 'in', ['sent', 'in_progress'])]"
+                />
+                <filter
+                    name="filter_done"
+                    string="Done"
+                    domain="[('state', '=', 'done')]"
+                />
+                <separator />
+                <filter
+                    name="filter_self"
+                    string="Self-assessment"
+                    domain="[('evaluation_type', '=', 'self')]"
+                />
+                <filter
+                    name="filter_manager"
+                    string="Manager evaluates employee"
+                    domain="[('evaluation_type', '=', 'manager')]"
+                />
+                <filter
+                    name="filter_upward"
+                    string="Employee evaluates manager"
+                    domain="[('evaluation_type', '=', 'upward')]"
+                />
+                <filter
+                    name="filter_peers"
+                    string="Peer evaluation"
+                    domain="[('evaluation_type', '=', 'peers')]"
+                />
+                <group expand="0" string="Group By">
+                    <filter
+                        name="group_employee"
+                        string="Employee"
+                        context="{'group_by': 'employee_id'}"
+                    />
+                    <filter
+                        name="group_respondent"
+                        string="Respondent"
+                        context="{'group_by': 'respondent_id'}"
+                    />
+                    <filter
+                        name="group_questionary"
+                        string="Questionary"
+                        context="{'group_by': 'questionary_id'}"
+                    />
+                    <filter
+                        name="group_cycle"
+                        string="Cycle"
+                        context="{'group_by': 'cycle_id'}"
+                    />
+                    <filter
+                        name="group_evaluation_type"
+                        string="Evaluation Type"
+                        context="{'group_by': 'evaluation_type'}"
+                    />
+                    <filter
+                        name="group_state"
+                        string="State"
+                        context="{'group_by': 'state'}"
+                    />
+                    <filter
+                        name="group_leader"
+                        string="Leader"
+                        context="{'group_by': 'leader_id'}"
+                    />
+                    <filter
+                        name="group_job"
+                        string="Job"
+                        context="{'group_by': 'job_id'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="assessment_panel_pivot" model="ir.ui.view">
+        <field name="name">hr.behavioral.assessment.assessment.panel.pivot</field>
+        <field name="model">hr_behavioral_assessment.assessment</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="cycle_id" type="row" />
+                <field name="evaluation_type" type="row" />
+                <field name="overall_score" type="measure" />
+            </pivot>
+        </field>
+    </record>
+
+    <record id="assessment_panel_action" model="ir.actions.act_window">
+        <field name="name">Score Panel</field>
+        <field name="res_model">hr_behavioral_assessment.assessment</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="view_id" ref="assessment_panel_pivot" />
+        <field name="context">{"search_default_filter_last": 1}</field>
+    </record>
+</odoo>
