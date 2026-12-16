@@ -4,7 +4,7 @@
 {
     "name": "Brazilian Localization Escodoo Budget Simulator",
     "summary": "Fill fiscal operation on quotations created from budget simulations",
-    "version": "16.0.1.0.0",
+    "version": "18.0.1.0.0",
     "license": "AGPL-3",
     "author": "Escodoo",
     "website": "https://github.com/Escodoo/escodoo-addons",
@@ -15,9 +15,8 @@
     ],
     "data": [
         "views/res_company_views.xml",
-    ],
-    "test": [
-        "tests/test_budget_simulation_quotation_fiscal.py",
+        "views/budget_simulation_views.xml",
+        "views/res_config_settings_views.xml",
     ],
     "installable": True,
     "application": False,
