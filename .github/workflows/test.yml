@@ -60,7 +60,11 @@ jobs:
       - name: Check development status
         run: manifestoo -d . check-dev-status --default-dev-status=Beta
       - name: Initialize test db
-        run: oca_init_test_database
+        run: |
+          # l10n_br_account demo data references br_oca_generic (OCA/l10n-brazil#5801).
+          pip install 'odoo-addon-l10n_br_coa_generic==18.0.*'
+          odoo -d "$PGDATABASE" -i l10n_br_coa_generic --http-interface=127.0.0.1 --stop-after-init
+          oca_init_test_database
       - name: Run tests
         run: oca_run_tests
       - name: Upload screenshots from JS tests
