@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="helpdesk_ticket_environment_change_form" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.environment.change.form</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk_mgmt.ticket_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button
+                    name="action_request_environment_change"
+                    type="object"
+                    string="Request environment update"
+                    groups="helpdesk_mgmt.group_helpdesk_user_own"
+                    attrs="{'invisible': [('change_environment', '!=', False)]}"
+                />
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <group string="Environment changes">
+                    <field name="change_environment" readonly="1" />
+                    <field name="source_ticket_id" readonly="1" />
+                    <field
+                        name="staging_ticket_id"
+                        readonly="1"
+                        attrs="{'invisible': [('change_environment', '!=', 'production')]}"
+                    />
+                    <field
+                        name="environment_change_ids"
+                        readonly="1"
+                        nolabel="1"
+                        colspan="2"
+                    >
+                        <tree create="0" delete="0">
+                            <field name="number" />
+                            <field name="name" />
+                            <field name="change_environment" />
+                            <field name="task_id" />
+                            <field name="staging_ticket_id" />
+                            <field name="stage_id" />
+                        </tree>
+                    </field>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="environment_change_wizard_form" model="ir.ui.view">
+        <field name="name">helpdesk.environment.change.wizard.form</field>
+        <field name="model">helpdesk.environment.change.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Request environment update">
+                <group string="Source context">
+                    <field name="source_ticket_id" options="{'no_create': True}" />
+                    <field name="company_id" invisible="1" />
+                    <field name="partner_id" />
+                    <field name="commercial_partner_id" />
+                    <field name="project_id" />
+                    <field name="task_id" />
+                    <field name="team_id" />
+                    <field name="category_id" />
+                    <field name="team_user_ids" invisible="1" />
+                </group>
+                <group string="Change request">
+                    <field name="environment" />
+                    <field
+                        name="staging_ticket_id"
+                        options="{'no_create': True}"
+                        domain="[('source_ticket_id', '=', source_ticket_id), ('change_environment', '=', 'staging'), ('company_id', '=', company_id), ('partner_id', '=', partner_id), ('project_id', '=', project_id), ('task_id', '=', task_id)]"
+                        attrs="{'invisible': [('environment', '!=', 'production')], 'required': [('environment', '=', 'production')]}"
+                    />
+                    <field
+                        name="user_id"
+                        options="{'no_create': True}"
+                        domain="[('id', 'in', team_user_ids), ('share', '=', False), ('active', '=', True)]"
+                    />
+                    <field name="release_ref" />
+                    <field name="scope" />
+                    <field name="window_start" />
+                    <field name="window_end" />
+                </group>
+                <footer>
+                    <button
+                        name="action_confirm"
+                        type="object"
+                        string="Create request"
+                        class="btn-primary"
+                    />
+                    <button string="Cancel" special="cancel" class="btn-secondary" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
