@@ -5,34 +5,34 @@
         <field name="model">helpdesk.environment.change.wizard</field>
         <field name="arch" type="xml">
             <form string="Request environment update">
-                <div class="alert alert-info" role="alert">
-                    Create a new request for Infrastructure. Identify the environment
-                    in the title, for example: [Customer] Update Production.
-                    Contact and team come from the source ticket.
-                </div>
-                <group>
-                    <group string="Source ticket details">
-                        <field name="source_ticket_id" invisible="1" />
-                        <field name="partner_id" options="{'no_open': True}" />
-                        <field name="team_id" options="{'no_open': True}" />
-                    </group>
-                    <group string="Change request">
-                        <field name="name" placeholder="[Customer] Update Production" />
-                        <field name="team_user_ids" invisible="1" />
-                        <field
-                            name="user_id"
-                            domain="[('id', 'in', team_user_ids)]"
-                            options="{'no_create': True}"
-                        />
-                        <field
-                            name="release_ref"
-                            placeholder="PR URL, version or commit to apply"
-                        />
-                        <field
-                            name="description"
-                            placeholder="Example: Apply the PR to fix fiscal detail popups in purchase order lines."
-                        />
-                    </group>
+                <group string="Source context">
+                    <field name="source_ticket_id" options="{'no_create': True}" />
+                    <field name="company_id" invisible="1" />
+                    <field name="partner_id" />
+                    <field name="commercial_partner_id" />
+                    <field name="project_id" />
+                    <field name="task_id" />
+                    <field name="team_id" />
+                    <field name="category_id" />
+                    <field name="team_user_ids" invisible="1" />
+                </group>
+                <group string="Change request">
+                    <field name="environment" />
+                    <field
+                        name="staging_ticket_id"
+                        options="{'no_create': True}"
+                        domain="[('source_ticket_id', '=', source_ticket_id), ('change_environment', '=', 'staging'), ('company_id', '=', company_id), ('partner_id', '=', partner_id), ('project_id', '=', project_id), ('task_id', '=', task_id)]"
+                        attrs="{'invisible': [('environment', '!=', 'production')], 'required': [('environment', '=', 'production')]}"
+                    />
+                    <field
+                        name="user_id"
+                        options="{'no_create': True}"
+                        domain="[('id', 'in', team_user_ids), ('share', '=', False), ('active', '=', True)]"
+                    />
+                    <field name="release_ref" />
+                    <field name="scope" />
+                    <field name="window_start" />
+                    <field name="window_end" />
                 </group>
                 <footer>
                     <button

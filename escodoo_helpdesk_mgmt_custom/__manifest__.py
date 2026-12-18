@@ -4,12 +4,13 @@
 {
     "name": "Escodoo Helpdesk Mgmt Custom",
     "summary": """Escodoo Helpdesk Custom""",
-    "version": "16.0.1.1.0",
+    "version": "16.0.1.2.0",
     "license": "AGPL-3",
     "author": "Escodoo",
     "website": "https://github.com/Escodoo/escodoo-addons",
     "depends": [
         "helpdesk_mgmt",
+        "helpdesk_mgmt_project",
         "helpdesk_ticket_related",
         "portal",
         "sales_team",

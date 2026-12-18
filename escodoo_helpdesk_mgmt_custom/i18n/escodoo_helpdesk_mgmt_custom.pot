@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-23 12:32+0000\n"
-"PO-Revision-Date: 2026-10-23 12:32+0000\n"
+"POT-Creation-Date: 2026-12-18 13:26+0000\n"
+"PO-Revision-Date: 2026-12-18 13:26+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -16,15 +16,40 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: escodoo_helpdesk_mgmt_custom
-#: model:ir.model.fields,help:escodoo_helpdesk_mgmt_custom.field_helpdesk_environment_change_wizard__description
-msgid ""
-"Briefly describe what Infrastructure should update. The customer's original "
-"problem remains in the source ticket."
+#. odoo-python
+#: code:addons/escodoo_helpdesk_mgmt_custom/wizard/environment_change.py:0
+#, python-format
+msgid "Actual end"
+msgstr ""
+
+#. module: escodoo_helpdesk_mgmt_custom
+#. odoo-python
+#: code:addons/escodoo_helpdesk_mgmt_custom/wizard/environment_change.py:0
+#, python-format
+msgid "Actual start"
+msgstr ""
+
+#. module: escodoo_helpdesk_mgmt_custom
+#. odoo-python
+#: code:addons/escodoo_helpdesk_mgmt_custom/models/helpdesk_ticket.py:0
+#, python-format
+msgid "An environment change requires a source HT."
 msgstr ""
 
 #. module: escodoo_helpdesk_mgmt_custom
 #: model_terms:ir.ui.view,arch_db:escodoo_helpdesk_mgmt_custom.environment_change_wizard_form
 msgid "Cancel"
+msgstr ""
+
+#. module: escodoo_helpdesk_mgmt_custom
+#: model:ir.model.fields,field_description:escodoo_helpdesk_mgmt_custom.field_helpdesk_environment_change_wizard__category_id
+msgid "Category"
+msgstr ""
+
+#. module: escodoo_helpdesk_mgmt_custom
+#: model:ir.model.fields,help:escodoo_helpdesk_mgmt_custom.field_res_company__environment_update_category_id
+#: model:ir.model.fields,help:escodoo_helpdesk_mgmt_custom.field_res_config_settings__environment_update_category_id
+msgid "Category applied to new environment update requests for this company."
 msgstr ""
 
 #. module: escodoo_helpdesk_mgmt_custom
@@ -40,8 +65,21 @@ msgid ""
 msgstr ""
 
 #. module: escodoo_helpdesk_mgmt_custom
+#. odoo-python
+#: code:addons/escodoo_helpdesk_mgmt_custom/wizard/environment_change.py:0
+#: model:ir.model.fields,field_description:escodoo_helpdesk_mgmt_custom.field_helpdesk_environment_change_wizard__commercial_partner_id
+#, python-format
+msgid "Commercial Partner"
+msgstr ""
+
+#. module: escodoo_helpdesk_mgmt_custom
 #: model:ir.model,name:escodoo_helpdesk_mgmt_custom.model_res_company
 msgid "Companies"
+msgstr ""
+
+#. module: escodoo_helpdesk_mgmt_custom
+#: model:ir.model.fields,field_description:escodoo_helpdesk_mgmt_custom.field_helpdesk_environment_change_wizard__company_id
+msgid "Company"
 msgstr ""
 
 #. module: escodoo_helpdesk_mgmt_custom
@@ -51,9 +89,23 @@ msgstr ""
 
 #. module: escodoo_helpdesk_mgmt_custom
 #. odoo-python
-#: code:addons/escodoo_helpdesk_mgmt_custom/wizard/environment_change.py:0
+#: code:addons/escodoo_helpdesk_mgmt_custom/models/res_company.py:0
+#, python-format
+msgid "Configure an active environment update category in Helpdesk settings."
+msgstr ""
+
+#. module: escodoo_helpdesk_mgmt_custom
+#. odoo-python
+#: code:addons/escodoo_helpdesk_mgmt_custom/models/res_company.py:0
 #, python-format
 msgid "Configure an active environment update team in Helpdesk settings."
+msgstr ""
+
+#. module: escodoo_helpdesk_mgmt_custom
+#. odoo-python
+#: code:addons/escodoo_helpdesk_mgmt_custom/wizard/environment_change.py:0
+#, python-format
+msgid "Configure an open stage for the environment change team."
 msgstr ""
 
 #. module: escodoo_helpdesk_mgmt_custom
@@ -76,14 +128,6 @@ msgstr ""
 
 #. module: escodoo_helpdesk_mgmt_custom
 #: model_terms:ir.ui.view,arch_db:escodoo_helpdesk_mgmt_custom.environment_change_wizard_form
-msgid ""
-"Create a new request for Infrastructure. Identify the environment\n"
-"                    in the title, for example: [Customer] Update Production.\n"
-"                    Contact and team come from the source ticket."
-msgstr ""
-
-#. module: escodoo_helpdesk_mgmt_custom
-#: model_terms:ir.ui.view,arch_db:escodoo_helpdesk_mgmt_custom.environment_change_wizard_form
 msgid "Create request"
 msgstr ""
 
@@ -100,9 +144,8 @@ msgstr ""
 #. module: escodoo_helpdesk_mgmt_custom
 #. odoo-python
 #: code:addons/escodoo_helpdesk_mgmt_custom/wizard/environment_change.py:0
-#: model:ir.model.fields,field_description:escodoo_helpdesk_mgmt_custom.field_helpdesk_environment_change_wizard__description
 #, python-format
-msgid "Description"
+msgid "Customer"
 msgstr ""
 
 #. module: escodoo_helpdesk_mgmt_custom
@@ -113,8 +156,29 @@ msgstr ""
 #. module: escodoo_helpdesk_mgmt_custom
 #. odoo-python
 #: code:addons/escodoo_helpdesk_mgmt_custom/wizard/environment_change.py:0
+#: model:ir.model.fields,field_description:escodoo_helpdesk_mgmt_custom.field_helpdesk_environment_change_wizard__environment
+#: model:ir.model.fields,field_description:escodoo_helpdesk_mgmt_custom.field_helpdesk_ticket__change_environment
+#, python-format
+msgid "Environment"
+msgstr ""
+
+#. module: escodoo_helpdesk_mgmt_custom
+#. odoo-python
+#: code:addons/escodoo_helpdesk_mgmt_custom/wizard/environment_change.py:0
 #, python-format
 msgid "Environment change request"
+msgstr ""
+
+#. module: escodoo_helpdesk_mgmt_custom
+#: model:ir.model.fields,field_description:escodoo_helpdesk_mgmt_custom.field_helpdesk_ticket__environment_change_ids
+#: model_terms:ir.ui.view,arch_db:escodoo_helpdesk_mgmt_custom.helpdesk_ticket_environment_change_form
+msgid "Environment changes"
+msgstr ""
+
+#. module: escodoo_helpdesk_mgmt_custom
+#: model:ir.model.fields,field_description:escodoo_helpdesk_mgmt_custom.field_res_company__environment_update_category_id
+#: model:ir.model.fields,field_description:escodoo_helpdesk_mgmt_custom.field_res_config_settings__environment_update_category_id
+msgid "Environment update category"
 msgstr ""
 
 #. module: escodoo_helpdesk_mgmt_custom
@@ -129,13 +193,27 @@ msgid "Environment updates"
 msgstr ""
 
 #. module: escodoo_helpdesk_mgmt_custom
-#: model_terms:ir.ui.view,arch_db:escodoo_helpdesk_mgmt_custom.environment_change_wizard_form
-msgid ""
-"Example: Apply the PR to fix fiscal detail popups in purchase order lines."
+#. odoo-python
+#: code:addons/escodoo_helpdesk_mgmt_custom/wizard/environment_change.py:0
+#, python-format
+msgid "Evidence"
 msgstr ""
 
 #. module: escodoo_helpdesk_mgmt_custom
-#: model:ir.model.fields,help:escodoo_helpdesk_mgmt_custom.field_helpdesk_environment_change_wizard__team_id
+#. odoo-python
+#: code:addons/escodoo_helpdesk_mgmt_custom/wizard/environment_change.py:0
+#, python-format
+msgid "Execution result"
+msgstr ""
+
+#. module: escodoo_helpdesk_mgmt_custom
+#. odoo-python
+#: code:addons/escodoo_helpdesk_mgmt_custom/wizard/environment_change.py:0
+#, python-format
+msgid "Execution — Infrastructure"
+msgstr ""
+
+#. module: escodoo_helpdesk_mgmt_custom
 #: model:ir.model.fields,help:escodoo_helpdesk_mgmt_custom.field_res_company__environment_update_team_id
 #: model:ir.model.fields,help:escodoo_helpdesk_mgmt_custom.field_res_config_settings__environment_update_team_id
 msgid "Fixed team used for environment update requests from this company."
@@ -191,15 +269,17 @@ msgstr ""
 
 #. module: escodoo_helpdesk_mgmt_custom
 #. odoo-python
+#: code:addons/escodoo_helpdesk_mgmt_custom/models/helpdesk_ticket.py:0
+#, python-format
+msgid "Only Production can reference a Staging ticket."
+msgstr ""
+
+#. module: escodoo_helpdesk_mgmt_custom
+#. odoo-python
 #: code:addons/escodoo_helpdesk_mgmt_custom/wizard/environment_change.py:0
 #: model:ir.model.fields,field_description:escodoo_helpdesk_mgmt_custom.field_helpdesk_environment_change_wizard__release_ref
 #, python-format
 msgid "PR / version or commit"
-msgstr ""
-
-#. module: escodoo_helpdesk_mgmt_custom
-#: model_terms:ir.ui.view,arch_db:escodoo_helpdesk_mgmt_custom.environment_change_wizard_form
-msgid "PR URL, version or commit to apply"
 msgstr ""
 
 #. module: escodoo_helpdesk_mgmt_custom
@@ -215,6 +295,27 @@ msgid "Portal User Config"
 msgstr ""
 
 #. module: escodoo_helpdesk_mgmt_custom
+#: model:ir.model.fields.selection,name:escodoo_helpdesk_mgmt_custom.selection__helpdesk_environment_change_wizard__environment__production
+#: model:ir.model.fields.selection,name:escodoo_helpdesk_mgmt_custom.selection__helpdesk_ticket__change_environment__production
+msgid "Production"
+msgstr ""
+
+#. module: escodoo_helpdesk_mgmt_custom
+#. odoo-python
+#: code:addons/escodoo_helpdesk_mgmt_custom/wizard/environment_change.py:0
+#: model:ir.model.fields,field_description:escodoo_helpdesk_mgmt_custom.field_helpdesk_environment_change_wizard__project_id
+#, python-format
+msgid "Project"
+msgstr ""
+
+#. module: escodoo_helpdesk_mgmt_custom
+#. odoo-python
+#: code:addons/escodoo_helpdesk_mgmt_custom/wizard/environment_change.py:0
+#, python-format
+msgid "Provide a PR / version or commit and the scope."
+msgstr ""
+
+#. module: escodoo_helpdesk_mgmt_custom
 #. odoo-python
 #: code:addons/escodoo_helpdesk_mgmt_custom/models/helpdesk_ticket.py:0
 #: model:ir.model,name:escodoo_helpdesk_mgmt_custom.model_helpdesk_environment_change_wizard
@@ -225,18 +326,108 @@ msgid "Request environment update"
 msgstr ""
 
 #. module: escodoo_helpdesk_mgmt_custom
+#. odoo-python
+#: code:addons/escodoo_helpdesk_mgmt_custom/models/helpdesk_ticket.py:0
+#, python-format
+msgid "Request the change from the main ticket."
+msgstr ""
+
+#. module: escodoo_helpdesk_mgmt_custom
+#. odoo-python
+#: code:addons/escodoo_helpdesk_mgmt_custom/wizard/environment_change.py:0
+#: model:ir.model.fields,field_description:escodoo_helpdesk_mgmt_custom.field_helpdesk_environment_change_wizard__window_end
+#, python-format
+msgid "Requested window end"
+msgstr ""
+
+#. module: escodoo_helpdesk_mgmt_custom
+#. odoo-python
+#: code:addons/escodoo_helpdesk_mgmt_custom/wizard/environment_change.py:0
+#: model:ir.model.fields,field_description:escodoo_helpdesk_mgmt_custom.field_helpdesk_environment_change_wizard__window_start
+#, python-format
+msgid "Requested window start"
+msgstr ""
+
+#. module: escodoo_helpdesk_mgmt_custom
+#. odoo-python
+#: code:addons/escodoo_helpdesk_mgmt_custom/wizard/environment_change.py:0
 #: model:ir.model.fields,field_description:escodoo_helpdesk_mgmt_custom.field_helpdesk_environment_change_wizard__user_id
+#, python-format
 msgid "Responsible"
 msgstr ""
 
 #. module: escodoo_helpdesk_mgmt_custom
+#. odoo-python
+#: code:addons/escodoo_helpdesk_mgmt_custom/wizard/environment_change.py:0
+#, python-format
+msgid "Rollback"
+msgstr ""
+
+#. module: escodoo_helpdesk_mgmt_custom
+#. odoo-python
+#: code:addons/escodoo_helpdesk_mgmt_custom/wizard/environment_change.py:0
+#: model:ir.model.fields,field_description:escodoo_helpdesk_mgmt_custom.field_helpdesk_environment_change_wizard__scope
+#, python-format
+msgid "Scope"
+msgstr ""
+
+#. module: escodoo_helpdesk_mgmt_custom
+#. odoo-python
+#: code:addons/escodoo_helpdesk_mgmt_custom/models/helpdesk_ticket.py:0
+#: code:addons/escodoo_helpdesk_mgmt_custom/wizard/environment_change.py:0
+#, python-format
+msgid "Select a Staging ticket for the same source HT and task."
+msgstr ""
+
+#. module: escodoo_helpdesk_mgmt_custom
+#. odoo-python
+#: code:addons/escodoo_helpdesk_mgmt_custom/wizard/environment_change.py:0
+#, python-format
+msgid "Select an active internal member of the change team."
+msgstr ""
+
+#. module: escodoo_helpdesk_mgmt_custom
+#. odoo-python
+#: code:addons/escodoo_helpdesk_mgmt_custom/models/helpdesk_ticket.py:0
+#, python-format
+msgid "Select the change environment."
+msgstr ""
+
+#. module: escodoo_helpdesk_mgmt_custom
+#. odoo-python
+#: code:addons/escodoo_helpdesk_mgmt_custom/wizard/environment_change.py:0
 #: model:ir.model.fields,field_description:escodoo_helpdesk_mgmt_custom.field_helpdesk_environment_change_wizard__source_ticket_id
-msgid "Source ticket"
+#: model:ir.model.fields,field_description:escodoo_helpdesk_mgmt_custom.field_helpdesk_ticket__source_ticket_id
+#, python-format
+msgid "Source HT"
 msgstr ""
 
 #. module: escodoo_helpdesk_mgmt_custom
 #: model_terms:ir.ui.view,arch_db:escodoo_helpdesk_mgmt_custom.environment_change_wizard_form
-msgid "Source ticket details"
+msgid "Source context"
+msgstr ""
+
+#. module: escodoo_helpdesk_mgmt_custom
+#: model:ir.model.fields.selection,name:escodoo_helpdesk_mgmt_custom.selection__helpdesk_environment_change_wizard__environment__staging
+#: model:ir.model.fields.selection,name:escodoo_helpdesk_mgmt_custom.selection__helpdesk_ticket__change_environment__staging
+msgid "Staging"
+msgstr ""
+
+#. module: escodoo_helpdesk_mgmt_custom
+#. odoo-python
+#: code:addons/escodoo_helpdesk_mgmt_custom/wizard/environment_change.py:0
+#: model:ir.model.fields,field_description:escodoo_helpdesk_mgmt_custom.field_helpdesk_environment_change_wizard__staging_ticket_id
+#: model:ir.model.fields,field_description:escodoo_helpdesk_mgmt_custom.field_helpdesk_ticket__staging_ticket_id
+#, python-format
+msgid "Staging ticket"
+msgstr ""
+
+#. module: escodoo_helpdesk_mgmt_custom
+#. odoo-python
+#: code:addons/escodoo_helpdesk_mgmt_custom/wizard/environment_change.py:0
+#: model:ir.model.fields,field_description:escodoo_helpdesk_mgmt_custom.field_helpdesk_environment_change_wizard__task_id
+#, python-format
+msgid "Task"
 msgstr ""
 
 #. module: escodoo_helpdesk_mgmt_custom
@@ -246,9 +437,38 @@ msgstr ""
 
 #. module: escodoo_helpdesk_mgmt_custom
 #. odoo-python
+#: code:addons/escodoo_helpdesk_mgmt_custom/models/helpdesk_ticket.py:0
+#, python-format
+msgid ""
+"The change must retain the source HT's company, customer, project and task."
+msgstr ""
+
+#. module: escodoo_helpdesk_mgmt_custom
+#. odoo-python
+#: code:addons/escodoo_helpdesk_mgmt_custom/models/helpdesk_ticket.py:0
+#, python-format
+msgid "The main ticket must have a customer, project and task."
+msgstr ""
+
+#. module: escodoo_helpdesk_mgmt_custom
+#. odoo-python
 #: code:addons/escodoo_helpdesk_mgmt_custom/wizard/environment_change.py:0
 #, python-format
-msgid "The configured team must have an open stage."
+msgid "The requested window must end after its start."
+msgstr ""
+
+#. module: escodoo_helpdesk_mgmt_custom
+#. odoo-python
+#: code:addons/escodoo_helpdesk_mgmt_custom/wizard/environment_change.py:0
+#, python-format
+msgid "The source HT no longer exists."
+msgstr ""
+
+#. module: escodoo_helpdesk_mgmt_custom
+#. odoo-python
+#: code:addons/escodoo_helpdesk_mgmt_custom/models/helpdesk_ticket.py:0
+#, python-format
+msgid "The task must belong to the ticket's project."
 msgstr ""
 
 #. module: escodoo_helpdesk_mgmt_custom
@@ -261,18 +481,8 @@ msgid ""
 msgstr ""
 
 #. module: escodoo_helpdesk_mgmt_custom
-#: model:ir.model.fields,field_description:escodoo_helpdesk_mgmt_custom.field_helpdesk_environment_change_wizard__name
-msgid "Title"
-msgstr ""
-
-#. module: escodoo_helpdesk_mgmt_custom
 #. odoo-python
 #: code:addons/escodoo_helpdesk_mgmt_custom/wizard/environment_change.py:0
 #, python-format
-msgid "Update environment"
-msgstr ""
-
-#. module: escodoo_helpdesk_mgmt_custom
-#: model_terms:ir.ui.view,arch_db:escodoo_helpdesk_mgmt_custom.environment_change_wizard_form
-msgid "[Customer] Update Production"
+msgid "[%(customer)s] Update %(environment)s"
 msgstr ""

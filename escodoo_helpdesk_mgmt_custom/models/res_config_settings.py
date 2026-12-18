@@ -9,3 +9,7 @@ class ResConfigSettings(models.TransientModel):
     environment_update_team_id = fields.Many2one(
         related="company_id.environment_update_team_id", readonly=False
     )
+
+    environment_update_category_id = fields.Many2one(
+        related="company_id.environment_update_category_id", readonly=False
+    )
