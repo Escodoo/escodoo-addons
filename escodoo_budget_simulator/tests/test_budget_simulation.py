@@ -673,8 +673,14 @@ class TestBudgetSimulation(TransactionCase):
         simulation.action_create_quotation()
         simulation._compute_totals()
         self.assertAlmostEqual(simulation.total_hours, 100.0, places=2)
-        self.assertAlmostEqual(simulation.sale_order_id.amount_total, 10000.0, places=2)
-        self.assertAlmostEqual(simulation.project_cost_amount, 1000.0, places=2)
+        # Odoo 18 company taxes can change amount_total; project cost uses that total.
+        sale_order = simulation.sale_order_id
+        self.assertAlmostEqual(sale_order.amount_untaxed, 10000.0, places=2)
+        self.assertAlmostEqual(
+            simulation.project_cost_amount,
+            sale_order.amount_total * 0.10,
+            places=2,
+        )
 
     def test_create_support_contract_quotation_when_enabled(self):
         simulation = self.BudgetSimulation.create(
