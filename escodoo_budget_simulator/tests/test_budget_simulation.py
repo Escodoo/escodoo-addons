@@ -2,9 +2,11 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 from odoo.exceptions import UserError
+from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
 
+@tagged("post_install", "-at_install")
 class TestBudgetSimulation(TransactionCase):
     @classmethod
     def setUpClass(cls):
@@ -16,9 +18,65 @@ class TestBudgetSimulation(TransactionCase):
         cls.BudgetLine = cls.env["budget.line"]
         cls.BudgetSimulationLine = cls.env["budget.simulation.line"]
         cls.Partner = cls.env["res.partner"]
+        cls.ResConfigSettings = cls.env["res.config.settings"]
+        cls.ConfigParameter = cls.env["ir.config_parameter"].sudo()
 
         # Create test partner
         cls.partner = cls.Partner.create({"name": "Test Partner"})
+
+        quotation_template = cls.env["product.template"].create(
+            {
+                "name": "Quotation Hours Product",
+                "type": "service",
+                "sale_ok": True,
+                "purchase_ok": False,
+                "list_price": 100.0,
+            }
+        )
+        cls.quotation_product = quotation_template.product_variant_id
+        cls.ConfigParameter.set_param(
+            "escodoo_budget_simulator.default_quotation_product_id",
+            str(cls.quotation_product.id),
+        )
+
+        support_template = cls.env["product.template"].create(
+            {
+                "name": "Support Contract Product",
+                "type": "service",
+                "sale_ok": True,
+                "purchase_ok": False,
+            }
+        )
+        cls.support_product = support_template.product_variant_id
+        cls.ConfigParameter.set_param(
+            "escodoo_budget_simulator.support_maintenance_contract_product_id",
+            str(cls.support_product.id),
+        )
+        migration_template = cls.env["product.template"].create(
+            {
+                "name": "Migration Contract Product",
+                "type": "service",
+                "sale_ok": True,
+                "purchase_ok": False,
+            }
+        )
+        cls.migration_product = migration_template.product_variant_id
+        cls.ConfigParameter.set_param(
+            "escodoo_budget_simulator.migration_contract_product_id",
+            str(cls.migration_product.id),
+        )
+        cls.ConfigParameter.set_param(
+            "escodoo_budget_simulator.default_project_cost_percent",
+            "12.5",
+        )
+        cls.ConfigParameter.set_param(
+            "escodoo_budget_simulator.support_maintenance_contract_fixed_amount",
+            "2000.0",
+        )
+        cls.ConfigParameter.set_param(
+            "escodoo_budget_simulator.migration_contract_fixed_amount",
+            "1500.0",
+        )
 
         # Get or create test integrations (may exist from demo data)
         cls.integration_nfe = cls.BudgetIntegration.search(
@@ -169,7 +227,7 @@ class TestBudgetSimulation(TransactionCase):
         self.assertEqual(len(simulation.line_ids), 2)
 
         # Check line data
-        # In Odoo 18, invalidate the cache before reading computed/related data again.
+        # Refresh to ensure we have the latest data
         simulation.invalidate_recordset()
         line1 = simulation.line_ids.filtered(
             lambda line: line.name == "Discovery and Requirements Analysis"
@@ -237,9 +295,8 @@ class TestBudgetSimulation(TransactionCase):
         # final_hours = 100 * 1.30 * 1.00 * 1.00 = 130.0
         self.assertAlmostEqual(sim_high.total_hours, 130.0, places=2)
 
-    def test_users_factor(self):
-        """Test users factor calculation"""
-        # 10 users: 5 base + 5 additional = 1.05 factor
+    def test_users_qty_informational_without_formula(self):
+        """Users count does not change hours unless a catalog formula uses it."""
         sim = self.BudgetSimulation.create(
             {
                 "partner_id": self.partner.id,
@@ -255,10 +312,8 @@ class TestBudgetSimulation(TransactionCase):
             }
         )
         sim._compute_totals()
-        # final_hours = 100 * 1.00 * 1.05 * 1.00 = 105.0
-        self.assertAlmostEqual(sim.total_hours, 105.0, places=2)
+        self.assertAlmostEqual(sim.total_hours, 100.0, places=2)
 
-        # 25 users: max factor 1.40 (40% limit)
         sim2 = self.BudgetSimulation.create(
             {
                 "partner_id": self.partner.id,
@@ -274,8 +329,7 @@ class TestBudgetSimulation(TransactionCase):
             }
         )
         sim2._compute_totals()
-        # final_hours = 100 * 1.00 * 1.20 * 1.00 = 120.0 (20 users above 5 = 20% = 1.20)
-        self.assertAlmostEqual(sim2.total_hours, 120.0, places=2)
+        self.assertAlmostEqual(sim2.total_hours, 100.0, places=2)
 
     def test_integrations_and_modules_hours(self):
         """Test that integration and module hours are included"""
@@ -302,10 +356,10 @@ class TestBudgetSimulation(TransactionCase):
             }
         )
         simulation._compute_totals()
-        # All with low complexity (1.00), 5 users (1.00), 1 company (1.00)
-        # Line: 100 * 1.00 * 1.00 * 1.00 = 100.0
-        # Integrations: (40 + 30) * 1.00 * 1.00 * 1.00 = 70.0
-        # Modules: (20 + 25) * 1.00 * 1.00 * 1.00 = 45.0
+        # All with low complexity (1.00)
+        # Line: 100 * 1.00 = 100.0
+        # Integrations: (40 + 30) * 1.00 = 70.0
+        # Modules: (20 + 25) * 1.00 = 45.0
         # Total: 100 + 70 + 45 = 215.0
         self.assertAlmostEqual(simulation.total_hours, 215.0, places=2)
 
@@ -326,8 +380,8 @@ class TestBudgetSimulation(TransactionCase):
                 "adjusted_hours": 150.0,
             }
         )
-        # Adjusted hours override base, then factors applied
-        # final_hours = 150 * 1.00 * 1.00 * 1.00 = 150.0
+        # Adjusted hours override base, then complexity factor applied
+        # final_hours = 150 * 1.00 = 150.0
         self.assertAlmostEqual(line.final_hours, 150.0, places=2)
 
     def test_state_transitions(self):
@@ -426,9 +480,8 @@ class TestBudgetSimulation(TransactionCase):
         with self.assertRaises(UserError):
             simulation.action_load_from_template()
 
-    def test_companies_factor(self):
-        """Test companies factor calculation"""
-        # 3 companies: 1 base + 2 additional = 1.30 factor (2 * 0.15)
+    def test_company_qty_informational_without_formula(self):
+        """Company count does not change hours unless a catalog formula uses it."""
         sim = self.BudgetSimulation.create(
             {
                 "partner_id": self.partner.id,
@@ -444,10 +497,8 @@ class TestBudgetSimulation(TransactionCase):
             }
         )
         sim._compute_totals()
-        # final_hours = 100 * 1.00 * 1.00 * 1.30 = 130.0
-        self.assertAlmostEqual(sim.total_hours, 130.0, places=2)
+        self.assertAlmostEqual(sim.total_hours, 100.0, places=2)
 
-        # 16 companies: 1 base + 15 additional = 1 + (15 * 0.15) = 3.25 (no max limit)
         sim2 = self.BudgetSimulation.create(
             {
                 "partner_id": self.partner.id,
@@ -463,17 +514,16 @@ class TestBudgetSimulation(TransactionCase):
             }
         )
         sim2._compute_totals()
-        # final_hours = 100 * 1.00 * 1.00 * 3.25 = 325.0
-        self.assertAlmostEqual(sim2.total_hours, 325.0, places=2)
+        self.assertAlmostEqual(sim2.total_hours, 100.0, places=2)
 
-    def test_all_factors_combined(self):
-        """Test all factors combined (complexity, users, companies)"""
+    def test_complexity_only_without_user_company_factors(self):
+        """Only complexity scales base hours when no catalog formula is set."""
         simulation = self.BudgetSimulation.create(
             {
                 "partner_id": self.partner.id,
-                "users_qty": 10,  # 5 additional = 1.05 (min(5 * 0.01, 0.40))
-                "company_qty": 3,  # 2 additional = 1.30 (1 + 2 * 0.15)
-                "complexity": "medium",  # 1.15
+                "users_qty": 10,
+                "company_qty": 3,
+                "complexity": "medium",
             }
         )
         self.BudgetSimulationLine.create(
@@ -483,5 +533,265 @@ class TestBudgetSimulation(TransactionCase):
             }
         )
         simulation._compute_totals()
-        # final_hours = 100 * 1.15 * 1.05 * 1.30 = 156.975
-        self.assertAlmostEqual(simulation.total_hours, 156.98, places=2)
+        self.assertAlmostEqual(simulation.total_hours, 115.0, places=2)
+
+    def test_catalog_hours_formula(self):
+        """Catalog Python formula defines final hours when set."""
+        self.line_test.write(
+            {"hours_formula": "default_hours + users_qty + company_qty"}
+        )
+        simulation = self.BudgetSimulation.create(
+            {
+                "partner_id": self.partner.id,
+                "users_qty": 10,
+                "company_qty": 2,
+                "complexity": "low",
+            }
+        )
+        self.BudgetSimulationLine.create(
+            {
+                "simulation_id": simulation.id,
+                "line_id": self.line_test.id,
+            }
+        )
+        simulation._compute_totals()
+        # default_hours = 100 * 1.0; formula = 100 + 10 + 2
+        self.assertAlmostEqual(simulation.total_hours, 112.0, places=2)
+
+    def test_integration_catalog_hours_formula(self):
+        """Integration catalog hours_formula drives final_hours on simulation lines."""
+        self.integration_nfe.write({"hours_formula": "base_hours + users_qty"})
+        simulation = self.BudgetSimulation.create(
+            {
+                "partner_id": self.partner.id,
+                "users_qty": 10,
+                "company_qty": 1,
+                "complexity": "low",
+                "integration_line_ids": [
+                    (0, 0, {"integration_id": self.integration_nfe.id}),
+                ],
+            }
+        )
+        simulation._compute_totals()
+        int_line = simulation.integration_line_ids[0]
+        self.assertAlmostEqual(int_line.final_hours, 50.0, places=2)
+        self.assertAlmostEqual(simulation.total_hours, 50.0, places=2)
+
+    def test_module_catalog_hours_formula(self):
+        """Module catalog hours_formula drives final_hours on simulation lines."""
+        self.module_sale.write({"hours_formula": "base_hours * company_factor"})
+        simulation = self.BudgetSimulation.create(
+            {
+                "partner_id": self.partner.id,
+                "users_qty": 5,
+                "company_qty": 3,
+                "complexity": "low",
+                "module_line_ids": [
+                    (0, 0, {"module_id": self.module_sale.id}),
+                ],
+            }
+        )
+        simulation._compute_totals()
+        mod_line = simulation.module_line_ids[0]
+        self.assertAlmostEqual(mod_line.final_hours, 26.0, places=2)
+        self.assertAlmostEqual(simulation.total_hours, 26.0, places=2)
+
+    def test_catalog_hours_formula_with_users_factor(self):
+        """Formula may use users_factor so users_qty affects hours only then."""
+        self.line_test.write({"hours_formula": "base_hours * users_factor"})
+        simulation = self.BudgetSimulation.create(
+            {
+                "partner_id": self.partner.id,
+                "users_qty": 10,
+                "company_qty": 1,
+                "complexity": "low",
+            }
+        )
+        self.BudgetSimulationLine.create(
+            {
+                "simulation_id": simulation.id,
+                "line_id": self.line_test.id,
+            }
+        )
+        simulation._compute_totals()
+        self.assertAlmostEqual(simulation.total_hours, 105.0, places=2)
+
+    def test_default_project_cost_percent_from_settings(self):
+        simulation = self.BudgetSimulation.create(
+            {
+                "partner_id": self.partner.id,
+                "users_qty": 5,
+                "company_qty": 1,
+                "complexity": "low",
+            }
+        )
+        self.assertEqual(simulation.project_cost_percent, 12.5)
+
+    def test_settings_persist_contract_configuration(self):
+        settings = self.ResConfigSettings.create(
+            {
+                "quotation_product_id": self.quotation_product.id,
+                "support_maintenance_contract_product_id": self.support_product.id,
+                "migration_contract_product_id": self.migration_product.id,
+                "default_project_cost_percent": 7.5,
+                "support_maintenance_contract_fixed_amount": 2500.0,
+                "migration_contract_fixed_amount": 1800.0,
+            }
+        )
+        settings.set_values()
+
+        reloaded_settings = self.ResConfigSettings.create({})
+        values = reloaded_settings.get_values()
+
+        self.assertEqual(
+            values["support_maintenance_contract_product_id"], self.support_product.id
+        )
+        self.assertEqual(
+            values["migration_contract_product_id"], self.migration_product.id
+        )
+        self.assertEqual(values["default_project_cost_percent"], 7.5)
+        self.assertEqual(values["support_maintenance_contract_fixed_amount"], 2500.0)
+        self.assertEqual(values["migration_contract_fixed_amount"], 1800.0)
+
+    def test_project_cost_amount_computation(self):
+        simulation = self.BudgetSimulation.create(
+            {
+                "partner_id": self.partner.id,
+                "users_qty": 5,
+                "company_qty": 1,
+                "complexity": "low",
+                "project_cost_percent": 10.0,
+            }
+        )
+        self.BudgetSimulationLine.create(
+            {
+                "simulation_id": simulation.id,
+                "line_id": self.line_test.id,
+            }
+        )
+        simulation.action_confirm()
+        simulation.action_create_quotation()
+        simulation._compute_totals()
+        self.assertAlmostEqual(simulation.total_hours, 100.0, places=2)
+        # Odoo 18 company taxes can change amount_total; project cost uses that total.
+        sale_order = simulation.sale_order_id
+        self.assertAlmostEqual(sale_order.amount_untaxed, 10000.0, places=2)
+        self.assertAlmostEqual(
+            simulation.project_cost_amount,
+            sale_order.amount_total * 0.10,
+            places=2,
+        )
+
+    def test_create_support_contract_quotation_when_enabled(self):
+        simulation = self.BudgetSimulation.create(
+            {
+                "partner_id": self.partner.id,
+                "users_qty": 5,
+                "company_qty": 1,
+                "complexity": "low",
+                "generate_support_contract_quotation": True,
+                "module_line_ids": [(0, 0, {"module_id": self.module_sale.id})],
+            }
+        )
+        simulation.action_confirm()
+        simulation.action_create_quotation()
+
+        self.assertTrue(simulation.sale_order_id)
+        self.assertTrue(simulation.support_contract_sale_order_id)
+        support_line = simulation.support_contract_sale_order_id.order_line.filtered(
+            lambda line: not line.display_type
+        )
+        self.assertEqual(len(support_line), 1)
+        expected_price = 2000.0 + (simulation.sale_order_id.amount_total * 0.125)
+        self.assertAlmostEqual(support_line.price_unit, expected_price, places=2)
+
+    def test_create_migration_contract_quotation_when_enabled(self):
+        simulation = self.BudgetSimulation.create(
+            {
+                "partner_id": self.partner.id,
+                "users_qty": 5,
+                "company_qty": 1,
+                "complexity": "low",
+                "generate_migration_contract_quotation": True,
+                "module_line_ids": [(0, 0, {"module_id": self.module_sale.id})],
+            }
+        )
+        simulation.action_confirm()
+        simulation.action_create_quotation()
+
+        self.assertTrue(simulation.sale_order_id)
+        self.assertTrue(simulation.migration_contract_sale_order_id)
+        migration_line = (
+            simulation.migration_contract_sale_order_id.order_line.filtered(
+                lambda line: not line.display_type
+            )
+        )
+        self.assertEqual(len(migration_line), 1)
+        expected_price = 1500.0 + (simulation.sale_order_id.amount_total * 0.125)
+        self.assertAlmostEqual(migration_line.price_unit, expected_price, places=2)
+
+    def test_do_not_create_support_contract_quotation_when_disabled(self):
+        simulation = self.BudgetSimulation.create(
+            {
+                "partner_id": self.partner.id,
+                "users_qty": 5,
+                "company_qty": 1,
+                "complexity": "low",
+                "generate_support_contract_quotation": False,
+                "module_line_ids": [(0, 0, {"module_id": self.module_sale.id})],
+            }
+        )
+        simulation.action_confirm()
+        simulation.action_create_quotation()
+        self.assertFalse(simulation.support_contract_sale_order_id)
+
+    def test_do_not_create_migration_contract_quotation_when_disabled(self):
+        simulation = self.BudgetSimulation.create(
+            {
+                "partner_id": self.partner.id,
+                "users_qty": 5,
+                "company_qty": 1,
+                "complexity": "low",
+                "generate_migration_contract_quotation": False,
+                "module_line_ids": [(0, 0, {"module_id": self.module_sale.id})],
+            }
+        )
+        simulation.action_confirm()
+        simulation.action_create_quotation()
+        self.assertFalse(simulation.migration_contract_sale_order_id)
+
+    def test_error_when_support_product_not_configured(self):
+        self.ConfigParameter.set_param(
+            "escodoo_budget_simulator.support_maintenance_contract_product_id", False
+        )
+        simulation = self.BudgetSimulation.create(
+            {
+                "partner_id": self.partner.id,
+                "users_qty": 5,
+                "company_qty": 1,
+                "complexity": "low",
+                "generate_support_contract_quotation": True,
+                "module_line_ids": [(0, 0, {"module_id": self.module_sale.id})],
+            }
+        )
+        simulation.action_confirm()
+        with self.assertRaises(UserError):
+            simulation.action_create_quotation()
+
+    def test_error_when_migration_product_not_configured(self):
+        self.ConfigParameter.set_param(
+            "escodoo_budget_simulator.migration_contract_product_id", False
+        )
+        simulation = self.BudgetSimulation.create(
+            {
+                "partner_id": self.partner.id,
+                "users_qty": 5,
+                "company_qty": 1,
+                "complexity": "low",
+                "generate_migration_contract_quotation": True,
+                "module_line_ids": [(0, 0, {"module_id": self.module_sale.id})],
+            }
+        )
+        simulation.action_confirm()
+        with self.assertRaises(UserError):
+            simulation.action_create_quotation()
