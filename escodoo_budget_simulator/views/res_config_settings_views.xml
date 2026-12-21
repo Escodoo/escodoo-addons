@@ -27,6 +27,47 @@
                                 options="{'no_create': True, 'no_open': True}"
                             />
                         </setting>
+                        <setting
+                            id="support_maintenance_contract_product_id_setting"
+                            string="Support/Maintenance Contract Product"
+                            help="Product used when generating a support/maintenance contract quotation from the simulator."
+                        >
+                            <field
+                                name="support_maintenance_contract_product_id"
+                                options="{'no_create': True, 'no_open': True}"
+                            />
+                        </setting>
+                        <setting
+                            id="migration_contract_product_id_setting"
+                            string="Migration Contract Product"
+                            help="Product used when generating a migration contract quotation from the simulator."
+                        >
+                            <field
+                                name="migration_contract_product_id"
+                                options="{'no_create': True, 'no_open': True}"
+                            />
+                        </setting>
+                        <setting
+                            id="default_project_cost_percent_setting"
+                            string="Default Project Cost Percentage"
+                            help="Default percentage used for project cost calculations in the simulator."
+                        >
+                            <field name="default_project_cost_percent" />
+                        </setting>
+                        <setting
+                            id="support_maintenance_contract_fixed_amount_setting"
+                            string="Support/Maintenance Fixed Amount"
+                            help="Fixed amount added to the support/maintenance contract quotation."
+                        >
+                            <field name="support_maintenance_contract_fixed_amount" />
+                        </setting>
+                        <setting
+                            id="migration_contract_fixed_amount_setting"
+                            string="Migration Fixed Amount"
+                            help="Fixed amount added to the migration contract quotation."
+                        >
+                            <field name="migration_contract_fixed_amount" />
+                        </setting>
                     </block>
                 </app>
             </xpath>

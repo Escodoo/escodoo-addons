@@ -188,6 +188,18 @@
                                 options="{'no_create': True}"
                                 invisible="not sale_order_id"
                             />
+                            <field
+                                name="support_contract_sale_order_id"
+                                readonly="1"
+                                options="{'no_create': True}"
+                                invisible="not support_contract_sale_order_id"
+                            />
+                            <field
+                                name="migration_contract_sale_order_id"
+                                readonly="1"
+                                options="{'no_create': True}"
+                                invisible="not migration_contract_sale_order_id"
+                            />
                         </group>
                         <group string="Pricing Parameters">
                             <field
@@ -198,6 +210,19 @@
                             <field
                                 name="company_qty"
                                 string="Number of Companies"
+                                readonly="state != 'draft'"
+                            />
+                            <field
+                                name="project_cost_percent"
+                                readonly="state != 'draft'"
+                            />
+                            <field name="project_cost_amount" readonly="1" />
+                            <field
+                                name="generate_support_contract_quotation"
+                                readonly="state != 'draft'"
+                            />
+                            <field
+                                name="generate_migration_contract_quotation"
                                 readonly="state != 'draft'"
                             />
                             <field
