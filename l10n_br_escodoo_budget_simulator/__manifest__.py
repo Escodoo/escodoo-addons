@@ -15,8 +15,6 @@
     ],
     "data": [
         "views/res_company_views.xml",
-        "views/budget_simulation_views.xml",
-        "views/res_config_settings_views.xml",
     ],
     "installable": True,
     "application": False,
