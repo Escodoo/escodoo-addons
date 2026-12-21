@@ -17,6 +17,8 @@ class TestCrmLeadEscodooBase(TransactionCase):
         cls.env = cls.env(context=dict(cls.env.context, tracking_disable=True))
         cls.lead_model = cls.env["crm.lead"]
         cls.icp_model = cls.env["ir.config_parameter"].sudo()
+        # Keep score comparisons independent of CRM demo lead probabilities.
+        cls.icp_model.set_param("escodoo_icp.max_prob_pts", "0")
 
     @classmethod
     def _create_lead(cls, **kwargs):
